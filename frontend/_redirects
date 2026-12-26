@@ -1,11 +1,8 @@
-/login.html           /admin-login.html      302
-/login                /admin-login.html      302
-/register.html        /index.html            302
-/register             /index.html            302
-/verify-otp.html      /index.html            302
-/forgot-password.html /index.html            302
-/reset-password.html  /index.html            302
-/profile.html         /index.html            302
+/login                /login.html            200
+/register             /register.html         200
+/rentals              /rentals.html          200
+/profile              /profile.html          200
+/admin                /admin-login.html      302
 /about                /about.html            200
 /contact              /contact.html          200
 /privacy              /privacy-policy.html   301

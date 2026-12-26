@@ -38,5 +38,11 @@ export const SITE_CONFIG = {
     hotelsUrl: '',
     trainsUrl: '',
     cabsUrl: ''
-  }
+  },
+
+  // Google Sign-In ("Continue with Google") for User accounts
+  // Create a free OAuth 2.0 Web Client ID at: https://console.cloud.google.com/apis/credentials
+  // Add Authorized JavaScript origins: https://visakhatourism.in , https://www.visakhatourism.in , http://127.0.0.1:5500
+  // Paste the same Client ID here AND as GOOGLE_CLIENT_ID in Render Environment Variables.
+  googleClientId: ''
 };

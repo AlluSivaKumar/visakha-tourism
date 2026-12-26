@@ -309,17 +309,29 @@ public class DestinationDtos {
         private long publishedDestinations;
         private long unpublishedDestinations;
         private long totalPhotos;
+        private long totalUsers;
+        private long totalWebsiteVisits;
+        private long uniqueWebsiteVisitors;
+        private LocalDateTime statsUpdatedAt;
+        private LocalDateTime nextUpdateAt;
         private Map<String, Long> categoryCounts;
         private List<DestinationSummaryDto> recentDestinations;
 
         public DashboardMetricsDto() {}
 
         public DashboardMetricsDto(long totalDestinations, long publishedDestinations, long unpublishedDestinations,
-                                   long totalPhotos, Map<String, Long> categoryCounts, List<DestinationSummaryDto> recentDestinations) {
+                                   long totalPhotos, long totalUsers, long totalWebsiteVisits, long uniqueWebsiteVisitors,
+                                   LocalDateTime statsUpdatedAt, LocalDateTime nextUpdateAt,
+                                   Map<String, Long> categoryCounts, List<DestinationSummaryDto> recentDestinations) {
             this.totalDestinations = totalDestinations;
             this.publishedDestinations = publishedDestinations;
             this.unpublishedDestinations = unpublishedDestinations;
             this.totalPhotos = totalPhotos;
+            this.totalUsers = totalUsers;
+            this.totalWebsiteVisits = totalWebsiteVisits;
+            this.uniqueWebsiteVisitors = uniqueWebsiteVisitors;
+            this.statsUpdatedAt = statsUpdatedAt;
+            this.nextUpdateAt = nextUpdateAt;
             this.categoryCounts = categoryCounts;
             this.recentDestinations = recentDestinations;
         }
@@ -332,6 +344,16 @@ public class DestinationDtos {
         public void setUnpublishedDestinations(long unpublishedDestinations) { this.unpublishedDestinations = unpublishedDestinations; }
         public long getTotalPhotos() { return totalPhotos; }
         public void setTotalPhotos(long totalPhotos) { this.totalPhotos = totalPhotos; }
+        public long getTotalUsers() { return totalUsers; }
+        public void setTotalUsers(long totalUsers) { this.totalUsers = totalUsers; }
+        public long getTotalWebsiteVisits() { return totalWebsiteVisits; }
+        public void setTotalWebsiteVisits(long totalWebsiteVisits) { this.totalWebsiteVisits = totalWebsiteVisits; }
+        public long getUniqueWebsiteVisitors() { return uniqueWebsiteVisitors; }
+        public void setUniqueWebsiteVisitors(long uniqueWebsiteVisitors) { this.uniqueWebsiteVisitors = uniqueWebsiteVisitors; }
+        public LocalDateTime getStatsUpdatedAt() { return statsUpdatedAt; }
+        public void setStatsUpdatedAt(LocalDateTime statsUpdatedAt) { this.statsUpdatedAt = statsUpdatedAt; }
+        public LocalDateTime getNextUpdateAt() { return nextUpdateAt; }
+        public void setNextUpdateAt(LocalDateTime nextUpdateAt) { this.nextUpdateAt = nextUpdateAt; }
         public Map<String, Long> getCategoryCounts() { return categoryCounts; }
         public void setCategoryCounts(Map<String, Long> categoryCounts) { this.categoryCounts = categoryCounts; }
         public List<DestinationSummaryDto> getRecentDestinations() { return recentDestinations; }

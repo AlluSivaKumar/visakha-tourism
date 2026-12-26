@@ -80,8 +80,40 @@
 
       <!-- Dashboard Content -->
       <div class="admin-content">
-        <!-- Stats Grid (Real metrics from MySQL) -->
+        <!-- Stats Grid (Real metrics from MySQL — Users & Website Visitors auto-update every 1 hour) -->
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <div style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">
+            ⏱ Hourly Analytics Snapshot • Last updated: <strong id="stats-last-updated">Loading...</strong>
+            <span style="margin-left:8px; color:var(--primary);">(Next auto-update: <span id="stats-next-update">—</span>)</span>
+          </div>
+          <button type="button" id="refresh-metrics-btn" class="btn btn-sm btn-outline">↻ Refresh Now</button>
+        </div>
+
         <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-blue">👥</div>
+            <div class="stat-info">
+              <span id="stat-total-users" class="stat-value">...</span>
+              <span class="stat-label">Registered Users (Hourly)</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-green">🌐</div>
+            <div class="stat-info">
+              <span id="stat-total-visits" class="stat-value">...</span>
+              <span class="stat-label">Website Visits (Hourly)</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-purple">📈</div>
+            <div class="stat-info">
+              <span id="stat-unique-visitors" class="stat-value">...</span>
+              <span class="stat-label">Unique Visitors (Hourly)</span>
+            </div>
+          </div>
+
           <div class="stat-card">
             <div class="stat-icon stat-icon-blue">📍</div>
             <div class="stat-info">
@@ -143,10 +175,11 @@
               </a>
             </div>
 
-            <div style="margin-top:24px; padding:16px; background:#f8fafc; border-radius:var(--radius-md); border:1px solid var(--border-color); font-size:0.85rem; color:var(--text-muted); line-height:1.6;">
+            <div style="margin-top:24px; padding:16px; background:var(--bg-body); border-radius:var(--radius-md); border:1px solid var(--border-color); font-size:0.85rem; color:var(--text-muted); line-height:1.6;">
               <strong style="color:var(--text-main);">Database Status:</strong> Connected to MySQL 8.0<br>
               <strong style="color:var(--text-main);">Backend:</strong> Spring Boot 3.3.4 (Java 21 LTS)<br>
-              <strong style="color:var(--text-main);">Migrations:</strong> Flyway V1 & V2 Applied
+              <strong style="color:var(--text-main);">Migrations:</strong> Flyway V1, V2 &amp; V3 (Analytics)<br>
+              <strong style="color:var(--text-main);">Refresh Schedule:</strong> Every 1 hour (auto)
             </div>
           </div>
         </div>

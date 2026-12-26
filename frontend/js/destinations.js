@@ -22,7 +22,7 @@ let mapMarkersLayer = null;
 
 function loadInitialDestinations() {
   try {
-    const cached = localStorage.getItem('vt_cached_destinations_v1');
+    const cached = localStorage.getItem('vt_cached_destinations_v2');
     if (cached) {
       const parsed = JSON.parse(cached);
       if (Array.isArray(parsed) && parsed.length >= FALLBACK_DESTINATIONS.length) {
@@ -467,7 +467,7 @@ async function syncWithBackend() {
       if (hasChanges) {
         allDestinations = Array.from(map.values());
         try {
-          localStorage.setItem('vt_cached_destinations_v1', JSON.stringify(allDestinations));
+          localStorage.setItem('vt_cached_destinations_v2', JSON.stringify(allDestinations));
         } catch (e) {}
         applyFiltersAndRender(false);
       }

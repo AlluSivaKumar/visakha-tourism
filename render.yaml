@@ -33,3 +33,5 @@ services:
         sync: false
       - key: OTP_LOG_FALLBACK
         value: "false"
+      - key: GOOGLE_CLIENT_ID
+        sync: false

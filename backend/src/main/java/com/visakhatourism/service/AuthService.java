@@ -1,5 +1,7 @@
 package com.visakhatourism.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.visakhatourism.dto.AuthDtos.*;
 import com.visakhatourism.entity.OtpPurpose;
 import com.visakhatourism.entity.Role;
@@ -11,10 +13,18 @@ import com.visakhatourism.repository.UserRepository;
 import com.visakhatourism.security.JwtTokenProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.net.URI;
+import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -29,6 +39,13 @@ public class AuthService {
     private final EmailService emailService;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider tokenProvider;
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final HttpClient httpClient = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(10))
+            .build();
+
+    @Value("${app.google.client-id:}")
+    private String googleClientId;
 
     public AuthService(UserRepository userRepository,
                        OtpService otpService,
@@ -79,8 +96,80 @@ public class AuthService {
 
     @Transactional
     public AuthResponse googleLogin(Map<String, String> payload) {
-        // Security hardening: never issue JWTs from an unverified client-supplied email payload.
-        throw new BadRequestException("Google Sign-In is disabled until server-side ID token verification is configured.");
+        String idToken = payload != null ? payload.get("credential") : null;
+        if (idToken == null || idToken.isBlank()) {
+            throw new BadRequestException("Google ID token (credential) is required.");
+        }
+        if (googleClientId == null || googleClientId.isBlank()) {
+            throw new BadRequestException("Google Sign-In is not yet configured on the server (missing GOOGLE_CLIENT_ID).");
+        }
+
+        // Verify token directly with Google's official tokeninfo endpoint
+        JsonNode tokenInfo;
+        try {
+            String url = "https://oauth2.googleapis.com/tokeninfo?id_token="
+                    + URLEncoder.encode(idToken.trim(), StandardCharsets.UTF_8);
+            HttpRequest req = HttpRequest.newBuilder()
+                    .uri(URI.create(url))
+                    .timeout(Duration.ofSeconds(10))
+                    .GET()
+                    .build();
+            HttpResponse<String> resp = httpClient.send(req, HttpResponse.BodyHandlers.ofString());
+            if (resp.statusCode() != 200) {
+                throw new UnauthorizedException("Invalid or expired Google sign-in token.");
+            }
+            tokenInfo = objectMapper.readTree(resp.body());
+        } catch (UnauthorizedException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error("Google ID token verification error: {}", ex.getMessage());
+            throw new BadRequestException("Could not verify Google sign-in right now. Please try again.");
+        }
+
+        String aud = tokenInfo.path("aud").asText("");
+        if (!googleClientId.trim().equals(aud)) {
+            throw new UnauthorizedException("Google token audience mismatch.");
+        }
+        String emailVerified = tokenInfo.path("email_verified").asText("false");
+        if (!"true".equalsIgnoreCase(emailVerified)) {
+            throw new UnauthorizedException("Your Google email address must be verified.");
+        }
+        String normalizedEmail = tokenInfo.path("email").asText("").toLowerCase().trim();
+        if (normalizedEmail.isBlank()) {
+            throw new UnauthorizedException("Google account email not found.");
+        }
+        String name = tokenInfo.path("name").asText("Traveler").trim();
+        if (name.isBlank()) name = "Traveler";
+
+        Optional<User> userOpt = userRepository.findByEmail(normalizedEmail);
+        User user;
+        if (userOpt.isPresent()) {
+            user = userOpt.get();
+            // Never allow Google user login to access ROLE_ADMIN accounts
+            if (user.getRole() == Role.ROLE_ADMIN) {
+                throw new UnauthorizedException("Administrator accounts must sign in through the Admin Portal.");
+            }
+            if (!user.isEnabled()) {
+                throw new UnauthorizedException("Your account has been deactivated. Please contact support.");
+            }
+            if (!user.isEmailVerified()) {
+                user.setEmailVerified(true);
+                userRepository.save(user);
+            }
+        } else {
+            user = new User(
+                    name,
+                    normalizedEmail,
+                    passwordEncoder.encode(UUID.randomUUID().toString()),
+                    Role.ROLE_USER,
+                    true,
+                    true
+            );
+            user = userRepository.save(user);
+        }
+
+        String token = tokenProvider.generateToken(user);
+        return new AuthResponse(token, user.getId(), user.getName(), user.getEmail(), user.getRole());
     }
 
     @Transactional

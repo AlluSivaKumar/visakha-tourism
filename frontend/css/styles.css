@@ -220,7 +220,7 @@ img {
   display: flex;
   align-items: center;
   background: linear-gradient(rgba(12, 74, 110, 0.72), rgba(15, 23, 42, 0.85)),
-              url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+              url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Visakhapatnam_beach_road_from_Kailsagiri_hill.jpg/1280px-Visakhapatnam_beach_road_from_Kailsagiri_hill.jpg') center/cover no-repeat;
   color: #ffffff;
   padding: 80px 0;
 }

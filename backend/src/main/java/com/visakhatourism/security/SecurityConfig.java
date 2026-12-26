@@ -88,13 +88,14 @@ public class SecurityConfig {
                         // Authenticated user endpoints
                         .requestMatchers("/api/auth/me", "/api/auth/profile").authenticated()
 
-                        // Public Auth endpoints (unverified /google login removed for security)
+                        // Public Auth endpoints (/google now verifies Google ID tokens server-side & allows ROLE_USER only)
                         .requestMatchers("/api/auth/register", "/api/auth/verify-email", "/api/auth/resend-otp",
                                 "/api/auth/login", "/api/auth/admin-login", "/api/auth/logout",
-                                "/api/auth/forgot-password", "/api/auth/reset-password").permitAll()
+                                "/api/auth/google", "/api/auth/forgot-password", "/api/auth/reset-password").permitAll()
 
-                        // Public Destination, Category & Itinerary APIs
+                        // Public Destination, Category, Itinerary & Anonymous Visit Analytics APIs
                         .requestMatchers(HttpMethod.GET, "/api/destinations/**", "/api/categories/**", "/api/itineraries/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/analytics/visit").permitAll()
 
                         // Static frontend resources, SEO files & uploads
                         .requestMatchers("/", "/*.html", "/css/**", "/js/**", "/images/**", "/uploads/**",

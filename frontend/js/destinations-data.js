@@ -18,7 +18,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry",
         "travelTips":  "Swimming is strongly discouraged due to strong rip currents. Best enjoyed in early mornings for sunrise or breezy evenings.",
         "thingsToDo":  "Stroll along the sea promenade, enjoy beachside street food, visit adjacent submarine museum, watch sunrise over Bay of Bengal.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/An_afternoon_view_of_RK_Beach_in_Visakhapatnam.JPG/1280px-An_afternoon_view_of_RK_Beach_in_Visakhapatnam.JPG",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7143,83.3236"
@@ -40,7 +40,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 20 per person (Ropeway/Toy Train extra)",
         "travelTips":  "Take the cable ropeway from the foothills for breathtaking coastal views. Wear comfortable walking shoes.",
         "thingsToDo":  "Ride the circular mini toy train, take the cable car ropeway, photograph the Shiva-Parvathi statue, enjoy panoramic sunset viewpoints.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/A_pedestrian_path_on_Kailasagiri.jpg/1280px-A_pedestrian_path_on_Kailasagiri.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.749,83.3423"
@@ -62,7 +62,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry (Water sports: INR 300 - 1500)",
         "travelTips":  "Designated swimming zones are monitored by certified lifeguards. Always follow safety instructions for water sports.",
         "thingsToDo":  "Experience jet skiing and speed boating, take surfing lessons, relax under beach shacks, swim in monitored eco-friendly zones.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Aerial_view_of_Rushikonda_beach.jpg/1280px-Aerial_view_of_Rushikonda_beach.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7825,83.3852"
@@ -84,7 +84,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 30 village maintenance fee",
         "travelTips":  "The surf is powerful with sudden drops; swimming deep is dangerous. Carry your own drinking water and snacks.",
         "thingsToDo":  "Unwind on quiet sands, capture landscape photographs of green hills meeting the sea, enjoy fresh coconut water.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Seaside_Harvest_-_Fishermen_Hauling_Nets_at_Yarada_Beach%2C_Visakhapatnam_%281%29.jpg/1280px-Seaside_Harvest_-_Fishermen_Hauling_Nets_at_Yarada_Beach%2C_Visakhapatnam_%281%29.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.6548,83.2704"
@@ -106,7 +106,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free general darshan; Special darshan INR 100 - 300",
         "travelTips":  "Traditional dress code is required (dhoti/kurta for men, saree/salwar for women). Ghat road buses operate regularly.",
         "thingsToDo":  "Marvel at ornate stone carvings of the 16th century, take part in the Chandanotsavam festival, seek divine blessings.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Simhachalam_temple_from_a_hilltop.jpg/1280px-Simhachalam_temple_from_a_hilltop.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7663,83.2505"
@@ -128,7 +128,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 40 adults, INR 20 children",
         "travelTips":  "Guided tours inside are conducted by retired naval personnel. Watch your step on high bulkhead thresholds.",
         "thingsToDo":  "Walk through naval submarine control rooms, examine torpedo tubes, learn about life under the ocean during wartime.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/A_view_of_INS_Kurusura_on_Beach_Road.jpg/1280px-A_view_of_INS_Kurusura_on_Beach_Road.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7172,83.3315"
@@ -150,7 +150,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 70 adults, INR 40 children",
         "travelTips":  "Combo tickets are sometimes available with the VR flight simulator experience. Photography permits cost extra.",
         "thingsToDo":  "Climb up the gangway into the pilot cockpit, inspect heavy anti-submarine torpedoes, try the virtual reality flight simulator.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/TU-142_Aircraft_Museum%2C_beside_the_sea_beach_in_Visakhapatnam_18.jpg/1280px-TU-142_Aircraft_Museum%2C_beside_the_sea_beach_in_Visakhapatnam_18.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7176,83.3323"
@@ -172,7 +172,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 50 adults, INR 30 children",
         "travelTips":  "Visit all three RK Beach museums together in an afternoon naval heritage circuit.",
         "thingsToDo":  "Observe the vertical take-off Harrier jet suspended mid-air, explore naval combat artifacts, watch short documentary films.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1517976487507-5b3b4b45f942?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/2/2b/Passage_Exercise_%28PASSEX%29_during_International_Fleet_Review_2016_%2807%29.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7169,83.3308"
@@ -194,7 +194,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 50 adults, INR 10 children (Battery vehicles available)",
         "travelTips":  "Rent battery-operated eco-vehicles or bicycles at the main gate to explore the massive 625-acre park comfortably.",
         "thingsToDo":  "Spot white tigers and Asian elephants, take a battery buggy ride, observe rare waterfowl around the lake.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1534188753412-3e26d0d618d6?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/A_scenic_from_Visakhapatnam_Zoological_Park.jpg/1280px-A_scenic_from_Visakhapatnam_Zoological_Park.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7686,83.3468"
@@ -216,7 +216,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 10 per person",
         "travelTips":  "A prime photography location for sunrises. Paved staircases lead all the way down to the rock beach.",
         "thingsToDo":  "Relax in sea-facing gazebos, photograph waves breaking on rocky outcrops, watch the coastal sunrise, walk down to the beach.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Tenneti_park_as_seen_from_Kailasagiri_%28May_2019%29.jpg/1280px-Tenneti_park_as_seen_from_Kailasagiri_%28May_2019%29.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7592,83.3533"
@@ -260,7 +260,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 80 adults, INR 60 children, INR 100 camera",
         "travelTips":  "The cave floor can be damp and slippery; wear shoes with good grip. The scenic Vistadome train stops at Borra Caves railway station.",
         "thingsToDo":  "Wander through subterranean limestone chambers, spot stalagmite formations resembling Lord Shiva and Kamadhenu, taste fresh bamboo chicken outside.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Borra_caves_1.jpg/1280px-Borra_caves_1.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=18.2809,83.0396"
@@ -282,7 +282,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 40 adults, INR 20 children",
         "travelTips":  "Try the on-site archery range and buy certified Araku Valley organic coffee, forest honey, and handmade tribal wooden crafts.",
         "thingsToDo":  "Watch traditional Dhimsa tribal dance demonstrations, purchase authentic Araku organic coffee and spices, view historic tribal tools.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Araku_Tribal_Museum_in_Araku.jpg_24.jpg/1280px-Araku_Tribal_Museum_in_Araku.jpg_24.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=18.3333,82.8833"
@@ -304,7 +304,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Jeep ride approx INR 250 - 300 per head; Free waterfall entry",
         "travelTips":  "Jeep ride on unpaved track is bumpy; hold on tight. Carry extra clothes and waterproof footwear.",
         "thingsToDo":  "Trek through moist deciduous forests, dip in the natural mountain plunge pool, savor spicy local bamboo chicken cooked on coal.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Katiki_Waterfall.jpg/1280px-Katiki_Waterfall.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=18.2917,83.0117"
@@ -326,7 +326,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 10 entry fee",
         "travelTips":  "Rocks can be slippery with algae during peak monsoon. Follow warning signs and stay in designated shallow zones.",
         "thingsToDo":  "Slide along gently sloping natural water rocks, picnic under green forest canopy, sample sizzling bamboo mutton and herbal teas.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/A_view_of_Araku_Valley_hill_station_in_Andhra_Pradesh.jpg/1280px-A_view_of_Araku_Valley_hill_station_in_Andhra_Pradesh.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=18.315,82.769"
@@ -348,7 +348,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 20 adults",
         "travelTips":  "Exceptional photography spot for both ancient archaeology and ocean horizon. Carry sun protection as there is minimal shade.",
         "thingsToDo":  "Walk among 2,000-year-old circular stupas, examine rock-hewn rainwater cisterns, absorb tranquil spiritual ambiance with sea views.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Thotlakonda_Buddhist_Complex_in_Visakhapatnam_in_2024%2C_March_22.jpg/1280px-Thotlakonda_Buddhist_Complex_in_Visakhapatnam_in_2024%2C_March_22.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.8286,83.4147"
@@ -370,7 +370,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 15 per person",
         "travelTips":  "Peaceful and less crowded than urban tourist spots. Great destination for history scholars and contemplative walks.",
         "thingsToDo":  "Study early Buddhist architectural layout, inspect rock-cut water storage systems, enjoy panoramic coastal countryside views.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Apsidal_Stupa_at_Bavikonda_near_Visakhapatnam.jpg/1280px-Apsidal_Stupa_at_Bavikonda_near_Visakhapatnam.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.8206,83.3875"
@@ -392,7 +392,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 25 per person (ASI maintained)",
         "travelTips":  "Climb up the stone steps in early morning or late afternoon when stone temperatures are mild.",
         "thingsToDo":  "Explore rock-cut monastic caves, photograph monolithic Buddha statues, discover ancient terracotta figures at the site museum.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Stone_stupas_at_Lingalakonda%2C_Sankaram%2C_Andhra_Pradesh.jpg/1280px-Stone_stupas_at_Lingalakonda%2C_Sankaram%2C_Andhra_Pradesh.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7139,83.0161"
@@ -414,7 +414,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 20 entry fee; Country boat ride INR 100 - 150",
         "travelTips":  "Take an early morning boat ride on traditional catamarans made of tied palm logs for magical misty birdwatching.",
         "thingsToDo":  "Glide through blooming pink lotus beds on local wooden raft boats, birdwatch with binoculars, photograph golden sunrise over the lake.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Boats_in_Kondakarla_ava_2.jpg/1280px-Boats_in_Kondakarla_ava_2.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.5925,82.9972"
@@ -436,7 +436,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 30 adults, INR 10 children",
         "travelTips":  "Guided jungle treks are available in morning slots. Carry water, mosquito repellent, and binoculars.",
         "thingsToDo":  "Trek through marked jungle trails, cross the rope suspension bridge, spot spotted deer near water reservoirs, go ziplining.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/A_view_of_eastern_ghats_at_Visakhapatnam_AP.jpg/1280px-A_view_of_eastern_ghats_at_Visakhapatnam_AP.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7889,83.3389"
@@ -458,7 +458,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry",
         "travelTips":  "The coastal drive from Vizag to Bheemili along the Marine Drive is one of the most scenic coastal highways in South India.",
         "thingsToDo":  "Drive along Vizag-Bheemili beach road, visit the historic Dutch cemetery and obelisks, photograph the 150-year-old lighthouse, eat seaside seafood.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Fisherman_Statue_at_bheemili_beach%2C_Visakhapatnam.jpg/1280px-Fisherman_Statue_at_bheemili_beach%2C_Visakhapatnam.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.8895,83.4548"
@@ -502,7 +502,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 20 adults, INR 10 children",
         "travelTips":  "Guided tours help appreciate regional history. Photography is permitted in select galleries.",
         "thingsToDo":  "See WWII naval ammunition shells, inspect royal ivory palanquins, study antique maritime cartography and Dutch coins.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Nandi-Sivalingam_statue_displayed_at_Visakha_Museum.jpg/1280px-Nandi-Sivalingam_statue_displayed_at_Visakha_Museum.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7208,83.335"
@@ -524,7 +524,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry",
         "travelTips":  "Visit in late afternoon to watch shipping vessels entering the inner harbor against the golden hour sky.",
         "thingsToDo":  "Attend quiet prayer services, view harbor channel operations from above, witness the multi-faith trinity hills of Vizag.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1548625361-196022c366ff?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Ross_Hill_Catholic_Church_at_Ross_hill%2C_established_in_1864_in_Visakhapatnam%2C_Andhra_Pradesh_11.jpg/1280px-Ross_Hill_Catholic_Church_at_Ross_hill%2C_established_in_1864_in_Visakhapatnam%2C_Andhra_Pradesh_11.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.6917,83.2972"
@@ -590,7 +590,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 100 round-trip adults, INR 60 children",
         "travelTips":  "Sunset rides are spectacular as the city lights begin to twinkle along the beach curves.",
         "thingsToDo":  "Glide in glass cable cabins high above hill forests, capture aerial photos of Vizag coast, arrive directly at hilltop gardens.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Visakhapatnam_beach_road_from_Kailsagiri_hill.jpg/1280px-Visakhapatnam_beach_road_from_Kailsagiri_hill.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7478,83.3392"
@@ -612,7 +612,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry",
         "travelTips":  "Currents can be deceptive; stay in shallow ankle-deep water. Best during golden hour before dusk.",
         "thingsToDo":  "Collect sea shells along the shore, enjoy serene coastal sunsets, jog along wide sand flats, watch artisanal fishermen launch boats.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Sagar_Nagar_Beach_Road_1.jpg/1280px-Sagar_Nagar_Beach_Road_1.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7634,83.3582"
@@ -634,7 +634,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry",
         "travelTips":  "Less commercialized with clean sand. Great beachside cafés and boutique resorts are located right along the colony road.",
         "thingsToDo":  "Enjoy quiet morning beach walks, watch colorful traditional boats anchor in calm water, take beachfront coffee at local cafés.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Lawsons_bay_beach_view.jpg/1280px-Lawsons_bay_beach_view.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7342,83.3398"
@@ -678,7 +678,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry",
         "travelTips":  "Stop at Ananthagiri viewpoint roadside stalls for freshly brewed estate coffee and roasted corn.",
         "thingsToDo":  "Trek through aromatic coffee and pepper plantations, photograph misty valley viewpoints, visit nearby waterfalls.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/0/06/Ananthagiri_forest_in_AP_W_IMG_9371.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=18.2435,83.0076"
@@ -700,7 +700,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry (Strawberry picking approx INR 100)",
         "travelTips":  "Book tents or homestays well in advance for December-January. Bring heavy woolens, gloves, and jackets.",
         "thingsToDo":  "Experience near-zero chilly morning mist, pick fresh strawberries at local plantations, camp under starry skies, see pine forests.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Valley_near_lambasinghi.jpg/1280px-Valley_near_lambasinghi.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.8189,82.4936"
@@ -744,7 +744,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 40 adults, INR 20 children",
         "travelTips":  "Book tree-top hanging cottages through AP Tourism for an unforgettable overnight stay in the garden canopy.",
         "thingsToDo":  "Ride the mini toy train around orchards, stay in wooden tree-top hanging huts, photograph exotic Himalayan flowers and pine paths.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/d/db/Hut_in_araku_valley.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=18.3361,82.8711"
@@ -766,7 +766,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 50 day visitor entry (Cottages separate)",
         "travelTips":  "A great midway stopover on the drive from Vizag to Araku Valley for breakfast and nature walks.",
         "thingsToDo":  "Participate in guided jungle trekking, practice archery, spot hornbills and parakeets, enjoy an outdoor forest lunch.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/A_view_of_Araku_Valley_hill_station_in_Andhra_Pradesh.jpg/1280px-A_view_of_Araku_Valley_hill_station_in_Andhra_Pradesh.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=18.2197,83.0531"
@@ -788,7 +788,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 20 entry fee; Boating extra",
         "travelTips":  "Take a speed boat ride into the deep green reservoir waters surrounded by silent mountain peaks.",
         "thingsToDo":  "Enjoy scenic boat rides on the reservoir, relax at the hill garden overlooking the dam spillway, picnic in quiet surroundings.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Tatipudi_reservoir_and_dam_aerial_view_17.jpg/1280px-Tatipudi_reservoir_and_dam_aerial_view_17.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=18.1722,83.1889"
@@ -810,7 +810,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry",
         "travelTips":  "Early morning sunrise views here are breathtaking as golden rays reflect off still estuary waters.",
         "thingsToDo":  "Photograph the dramatic river confluence, spot coastal waterfowl, observe traditional artisanal casting net fishing.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/River_Gosthani_at_Bheemili_11.jpg/1280px-River_Gosthani_at_Bheemili_11.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.892,83.456"
@@ -854,7 +854,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Included with Bojjannakonda ticket",
         "travelTips":  "Combine with Bojjannakonda visit. Bring sturdy walking shoes for climbing the stone-cut steps.",
         "thingsToDo":  "Survey the sea of ancient rock-cut stupas, photograph the surrounding agricultural valley from the summit, study Buddhist relics.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Stone_stupas_at_Lingalakonda%2C_Sankaram%2C_Andhra_Pradesh.jpg/1280px-Stone_stupas_at_Lingalakonda%2C_Sankaram%2C_Andhra_Pradesh.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7125,83.018"
@@ -876,7 +876,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry",
         "travelTips":  "A modest hike is required to reach the top. Perfect for off-the-beaten-track travelers interested in ancient Buddhist trade routes.",
         "thingsToDo":  "Discover ancient stone cisterns, examine foundations of Buddhist viharas, enjoy 360-degree views of the coastline.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/View_of_Bheemili_Town_from_Pavuralakonda.jpg/1280px-View_of_Bheemili_Town_from_Pavuralakonda.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.8681,83.4386"
@@ -898,7 +898,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 15 adults, INR 10 children",
         "travelTips":  "A quiet picnic getaway within city limits. Golf club requires private membership or prior guest authorization.",
         "thingsToDo":  "Walk around historic century-old dam structures, picnic under mango groves, enjoy tranquil views of the water reservoir.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Mudasarlova_Pumphouse_at_Visakhapatnam.JPG/1280px-Mudasarlova_Pumphouse_at_Visakhapatnam.JPG",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7611,83.2944"
@@ -964,7 +964,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry",
         "travelTips":  "All visitors regardless of caste or background are permitted to directly perform rituals to the deities.",
         "thingsToDo":  "Climb through the intricate geometric chambers of the Sri Chakra pyramid, meditate in quiet granite sanctums.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/b/bb/Devipuram.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7786,83.0644"
@@ -986,7 +986,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry (Exhibitions may charge entry)",
         "travelTips":  "Now regularly hosts contemporary art exhibitions, cultural performances, and photography workshops.",
         "thingsToDo":  "Admire colonial-era Indo-Saracenic architectural arches, explore contemporary cultural exhibitions, take vintage photos.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Visakhapatnam_beach_road_from_Kailsagiri_hill.jpg/1280px-Visakhapatnam_beach_road_from_Kailsagiri_hill.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7181,83.3328"
@@ -1008,7 +1008,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry (Kayaking INR 200 - 400)",
         "travelTips":  "Check tidal conditions before walking near the rocky marine arch. Great area for water sports training.",
         "thingsToDo":  "Kayak through calm coastal backwaters, photograph the natural wave-cut stone arch, explore serene mangrove channels.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Mangamaripeta_beach.jpg/1280px-Mangamaripeta_beach.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.8122,83.3986"
@@ -1030,7 +1030,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry",
         "travelTips":  "Do not litter or carve into the delicate sand structures. Carry adequate drinking water as the sands get warm at noon.",
         "thingsToDo":  "Hike through deep scarlet sand canyons, photograph Martian-like badland landscapes, observe rare coastal geology.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/d/d1/Beach_at_Erra_matti_dibbalu_01.jpg",
         "featured":  true,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.8481,83.4286"
@@ -1052,7 +1052,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry",
         "travelTips":  "The ghat road winding up from Scindia is steep with sharp hairpin curves; drive carefully.",
         "thingsToDo":  "Take panoramic landscape photographs, enjoy ocean cross-breezes, watch sunrise over the vast ocean.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Yarada_village_from_hill.jpg/1280px-Yarada_village_from_hill.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.6592,83.2789"
@@ -1096,7 +1096,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry",
         "travelTips":  "Stone stairs require a brief climb. Ghat road also allows two-wheelers and auto-rickshaws to the top.",
         "thingsToDo":  "Receive blessings of Lord Balaji, view the massive harbor channel, photograph the ocean horizon.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Sri_Venkateswara_Swamy_Temple%2C_Ross_Hill%2C_Visakhapatnam_04.jpg/1280px-Sri_Venkateswara_Swamy_Temple%2C_Ross_Hill%2C_Visakhapatnam_04.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.6908,83.2956"
@@ -1140,7 +1140,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry",
         "travelTips":  "Wear sturdy footwear and be prepared for authentic harbour smells and bustling fish auctions.",
         "thingsToDo":  "Capture vibrant dawn documentary photographs of colorful trawlers, witness rapid fish auctions, buy fresh tiger prawns.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Road_in_Visakhapatnam_Fishing_Harbour.jpg/1280px-Road_in_Visakhapatnam_Fishing_Harbour.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.6975,83.3031"
@@ -1184,7 +1184,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry",
         "travelTips":  "A quick and uplifting spiritual stop right in the center of the city. Breaking coconuts is a key ritual.",
         "thingsToDo":  "Offer a coconut puja for good fortune before your journey, savor sweet laddu prasadam, observe lively urban devotion.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Sri_Sampath_Vinayagar_Temple_Vizag.jpg/1280px-Sri_Sampath_Vinayagar_Temple_Vizag.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=17.7236,83.3139"
@@ -1206,7 +1206,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 20 adults, INR 10 children",
         "travelTips":  "Combine with a drive to Borra Caves or Araku Valley for an early morning tea and garden stroll.",
         "thingsToDo":  "Climb the viewing tower for panoramic lake vistas, picnic on green lawns under shade trees, take speed boat rides.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+        "primaryImageUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Thatipudi_Dam_3.jpg/1280px-Thatipudi_Dam_3.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1&destination=18.1764,83.1931"

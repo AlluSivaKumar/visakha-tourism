@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function findLocalDestination(slug) {
   try {
-    const cached = localStorage.getItem('vt_cached_destinations_v1');
+    const cached = localStorage.getItem('vt_cached_destinations_v2');
     if (cached) {
       const list = JSON.parse(cached);
       const found = list.find(d => d.slug === slug);

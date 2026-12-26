@@ -31,8 +31,9 @@ public class AdminController {
     }
 
     @GetMapping("/dashboard")
-    public ResponseEntity<ApiResponse<DashboardMetricsDto>> getDashboardMetrics() {
-        DashboardMetricsDto metrics = dashboardService.getMetrics();
+    public ResponseEntity<ApiResponse<DashboardMetricsDto>> getDashboardMetrics(
+            @RequestParam(defaultValue = "false") boolean refresh) {
+        DashboardMetricsDto metrics = dashboardService.getMetrics(refresh);
         return ResponseEntity.ok(ApiResponse.success("Dashboard metrics loaded successfully", metrics));
     }
 

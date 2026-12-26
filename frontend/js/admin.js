@@ -37,25 +37,58 @@ function setupAdminLogout() {
 }
 
 // ==========================================
-// 1. DASHBOARD METRICS OVERVIEW
+// 1. DASHBOARD METRICS OVERVIEW (Auto-updates every 1 hour)
 // ==========================================
+const HOURLY_REFRESH_MS = 3_600_000;
+let dashboardIntervalId = null;
+
 async function initDashboard() {
+  await loadDashboardSnapshot(false);
+
+  document.getElementById('refresh-metrics-btn')?.addEventListener('click', () => {
+    loadDashboardSnapshot(true);
+  });
+
+  if (dashboardIntervalId) clearInterval(dashboardIntervalId);
+  dashboardIntervalId = setInterval(() => {
+    loadDashboardSnapshot(false);
+  }, HOURLY_REFRESH_MS);
+}
+
+async function loadDashboardSnapshot(forceRefresh = false) {
   try {
-    const res = await api.get('/admin/dashboard');
+    const endpoint = forceRefresh ? '/admin/dashboard?refresh=true' : '/admin/dashboard';
+    const res = await api.get(endpoint);
     const data = res.data;
 
-    // Render Stats Cards
-    document.getElementById('stat-total-dest').textContent = data.totalDestinations;
-    document.getElementById('stat-published-dest').textContent = data.publishedDestinations;
-    document.getElementById('stat-unpublished-dest').textContent = data.unpublishedDestinations;
-    document.getElementById('stat-total-photos').textContent = data.totalPhotos;
+    const setVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = (val !== null && val !== undefined) ? val.toLocaleString('en-IN') : '0';
+    };
 
-    // Render Category Distribution
+    setVal('stat-total-users', data.totalUsers ?? 0);
+    setVal('stat-total-visits', data.totalWebsiteVisits ?? 0);
+    setVal('stat-unique-visitors', data.uniqueWebsiteVisitors ?? 0);
+    setVal('stat-total-dest', data.totalDestinations ?? 0);
+    setVal('stat-published-dest', data.publishedDestinations ?? 0);
+    setVal('stat-unpublished-dest', data.unpublishedDestinations ?? 0);
+    setVal('stat-total-photos', data.totalPhotos ?? 0);
+
+    const lastEl = document.getElementById('stats-last-updated');
+    if (lastEl && data.statsUpdatedAt) {
+      lastEl.textContent = new Date(data.statsUpdatedAt).toLocaleString('en-IN');
+    }
+    const nextEl = document.getElementById('stats-next-update');
+    if (nextEl && data.nextUpdateAt) {
+      nextEl.textContent = new Date(data.nextUpdateAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    }
+
     renderCategoryBars(data.categoryCounts, data.totalDestinations);
-
-    // Render Recent Destinations Table
     renderRecentTable(data.recentDestinations);
 
+    if (forceRefresh) {
+      showToast('Dashboard analytics refreshed!', 'success', 2000);
+    }
   } catch (err) {
     console.error('Failed to load dashboard metrics:', err);
     showToast('Failed to load dashboard metrics', 'error');

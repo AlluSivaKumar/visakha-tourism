@@ -1,19 +1,34 @@
-// Visakha Tourism Auth Helper (Admin Only Management)
+// Visakha Tourism Auth Helper (Dual Login: Public User + Separate Admin Portal)
 
 import { api, showToast } from './api.js';
+import { escapeHtml } from './utils.js';
+import './analytics.js';
 
 export function getToken() {
   return localStorage.getItem('vt_token');
 }
 
 export function getUser() {
-  const user = localStorage.getItem('vt_user');
-  return user ? JSON.parse(user) : null;
+  try {
+    const user = localStorage.getItem('vt_user');
+    return user ? JSON.parse(user) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+export function isLoggedIn() {
+  return !!getToken() && !!getUser();
 }
 
 export function isAdmin() {
   const user = getUser();
   return !!getToken() && user && user.role === 'ROLE_ADMIN';
+}
+
+export function isRegularUser() {
+  const user = getUser();
+  return !!getToken() && user && user.role === 'ROLE_USER';
 }
 
 export function setSession(token, user) {
@@ -26,18 +41,27 @@ export function clearSession() {
   localStorage.removeItem('vt_user');
 }
 
-export async function logout() {
+export async function logout(redirectTo = '/index.html') {
   try {
     await api.post('/auth/logout', {});
   } catch (err) {
     // Ignore error on logout
   } finally {
     clearSession();
-    showToast('Administrator signed out successfully', 'info');
+    showToast('Signed out successfully', 'info');
     setTimeout(() => {
-      window.location.href = '/index.html';
-    }, 500);
+      window.location.href = redirectTo;
+    }, 450);
   }
+}
+
+export function requireUser(returnTo = null) {
+  if (!isLoggedIn()) {
+    const target = returnTo || `${window.location.pathname}${window.location.search}`;
+    window.location.href = `/login.html?redirect=${encodeURIComponent(target)}`;
+    return false;
+  }
+  return true;
 }
 
 export function requireAdmin() {
@@ -48,12 +72,20 @@ export function requireAdmin() {
   return true;
 }
 
+export function getSafeRedirect(fallback = '/profile.html') {
+  const params = new URLSearchParams(window.location.search);
+  const redir = params.get('redirect');
+  if (redir && redir.startsWith('/') && !redir.startsWith('//')) {
+    return redir;
+  }
+  return fallback;
+}
+
 export function updateNavAuth() {
   const navActions = document.querySelector('.nav-actions');
   if (!navActions) return;
 
-  const currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  const isDark = currentTheme === 'dark';
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   const themeToggleHtml = `
     <button class="theme-toggle-btn" id="nav-theme-toggle-btn" type="button" aria-label="${isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}" title="${isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}">
       <span class="theme-icon">${isDark ? '&#x2600;&#xFE0F;' : '&#x1F319;'}</span>
@@ -63,23 +95,34 @@ export function updateNavAuth() {
   if (isAdmin()) {
     navActions.innerHTML = `
       ${themeToggleHtml}
-      <a href="/admin-dashboard.html" class="btn btn-sm btn-outline" style="background:#0284c7;color:#fff;border-color:#0284c7;">⚙ Admin Dashboard</a>
-      <button id="admin-nav-logout-btn" class="btn btn-sm btn-outline" style="color:var(--danger);cursor:pointer;">Sign Out</button>
+      <a href="/admin-dashboard.html" class="btn btn-sm btn-primary">⚙ Admin</a>
+      <button id="nav-logout-btn" type="button" class="btn btn-sm btn-outline" style="color:var(--danger);">Sign Out</button>
     `;
-
-    document.getElementById('admin-nav-logout-btn')?.addEventListener('click', (e) => {
+    document.getElementById('nav-logout-btn')?.addEventListener('click', (e) => {
       e.preventDefault();
-      logout();
+      logout('/index.html');
+    });
+  } else if (isLoggedIn()) {
+    const user = getUser();
+    const firstName = escapeHtml((user?.name || 'Account').split(' ')[0]);
+    navActions.innerHTML = `
+      ${themeToggleHtml}
+      <a href="/profile.html" class="btn btn-sm btn-outline" title="My Profile & Bookings">👤 ${firstName}</a>
+      <button id="nav-logout-btn" type="button" class="btn btn-sm btn-outline" style="color:var(--danger);">Sign Out</button>
+    `;
+    document.getElementById('nav-logout-btn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      logout('/index.html');
     });
   } else {
     navActions.innerHTML = `
       ${themeToggleHtml}
-      <a href="/admin-login.html" class="btn btn-sm btn-outline" title="Administrator Portal">Admin Login</a>
+      <a href="/login.html" class="btn btn-sm btn-primary">Sign In</a>
+      <a href="/admin-login.html" class="btn btn-sm btn-outline" title="Administrator Portal">Admin</a>
     `;
   }
 }
 
-// Auto-run nav update and mobile menu handler on DOM load
 document.addEventListener('DOMContentLoaded', () => {
   updateNavAuth();
 

@@ -29,15 +29,30 @@
   [headers.values]
     Cache-Control = "public, max-age=3600"
 
-# Clean convenience redirects
+# Clean convenience redirects (User login & Admin login are separate)
 [[redirects]]
   from = "/login"
-  to = "/admin-login.html"
-  status = 302
+  to = "/login.html"
+  status = 200
 
 [[redirects]]
   from = "/register"
-  to = "/index.html"
+  to = "/register.html"
+  status = 200
+
+[[redirects]]
+  from = "/rentals"
+  to = "/rentals.html"
+  status = 200
+
+[[redirects]]
+  from = "/profile"
+  to = "/profile.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin-login.html"
   status = 302
 
 [[redirects]]
