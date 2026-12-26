@@ -22,7 +22,7 @@ let mapMarkersLayer = null;
 
 function loadInitialDestinations() {
   try {
-    const cached = localStorage.getItem('vt_cached_destinations_v2');
+    const cached = localStorage.getItem('vt_cached_destinations_v3');
     if (cached) {
       const parsed = JSON.parse(cached);
       if (Array.isArray(parsed) && parsed.length >= FALLBACK_DESTINATIONS.length) {
@@ -357,7 +357,7 @@ function createDestinationCard(dest) {
 
   card.innerHTML = `
     <div class="card-media">
-      <img src="${safeUrl(dest.primaryImageUrl)}" alt="${escapeHtml(dest.name)}" class="card-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'">
+      <img src="${safeUrl(dest.primaryImageUrl)}" alt="${escapeHtml(dest.name)}" class="card-img" loading="lazy" onerror="this.src='/images/destinations/rushikonda-beach.jpg'">
       <span class="card-category-badge">${escapeHtml(dest.categoryName || 'Attraction')}</span>
       <button type="button" class="fav-heart-btn ${fav ? 'saved' : ''}" data-fav-key="${escapeHtml(favKey)}" aria-label="${fav ? 'Remove from saved places' : 'Save destination'}" title="${fav ? 'Saved' : 'Save for later'}">
         ${fav ? '♥' : '♡'}
@@ -458,16 +458,22 @@ async function syncWithBackend() {
 
       items.forEach(item => {
         const existing = map.get(item.id);
-        if (!existing || existing.name !== item.name || existing.updatedAt !== item.updatedAt) {
+        const fallback = FALLBACK_DESTINATIONS.find(d => d.slug === item.slug || d.id === item.id);
+        const mergedImg = (fallback && fallback.primaryImageUrl && fallback.primaryImageUrl.startsWith('/images/'))
+          ? fallback.primaryImageUrl
+          : ((item.primaryImageUrl && !item.primaryImageUrl.includes('sl.bing.net') && !item.primaryImageUrl.includes('wikimedia.org'))
+              ? item.primaryImageUrl
+              : (fallback?.primaryImageUrl || existing?.primaryImageUrl));
+        if (!existing || existing.name !== item.name || existing.updatedAt !== item.updatedAt || existing.primaryImageUrl !== mergedImg) {
           hasChanges = true;
-          map.set(item.id, { ...existing, ...item });
+          map.set(item.id, { ...existing, ...item, primaryImageUrl: mergedImg });
         }
       });
 
       if (hasChanges) {
         allDestinations = Array.from(map.values());
         try {
-          localStorage.setItem('vt_cached_destinations_v2', JSON.stringify(allDestinations));
+          localStorage.setItem('vt_cached_destinations_v3', JSON.stringify(allDestinations));
         } catch (e) {}
         applyFiltersAndRender(false);
       }

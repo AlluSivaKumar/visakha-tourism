@@ -68,18 +68,29 @@ async function loadHomepageCategories() {
   }
 }
 
+function pickBestImage(serverDest) {
+  const localMatch = FALLBACK_DESTINATIONS.find(d => d.slug === serverDest.slug || d.id === serverDest.id);
+  const url = serverDest.primaryImageUrl || '';
+  const isStaleRemote = !url || url.includes('images.unsplash.com') || url.includes('sl.bing.net') || url.includes('wikimedia.org');
+  if (localMatch && localMatch.primaryImageUrl && (localMatch.primaryImageUrl.startsWith('/images/') || isStaleRemote)) {
+    if (localMatch.primaryImageUrl.startsWith('/images/')) return localMatch.primaryImageUrl;
+  }
+  return url || (localMatch ? localMatch.primaryImageUrl : '/images/destinations/ramakrishna-beach.jpg');
+}
+
 function renderFeaturedGrid(destinations, container) {
   if (!container || !destinations || destinations.length === 0) return;
 
   container.innerHTML = destinations.slice(0, 6).map(dest => {
     const fav = isFavorite(dest.slug || dest.id);
+    const imgUrl = pickBestImage(dest);
     const dirUrl = safeUrl(
       dest.directionsUrl || (`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest.address || dest.name)}`)
     );
     return `
       <div class="destination-card">
         <div class="card-media">
-          <img src="${safeUrl(dest.primaryImageUrl)}" alt="${escapeHtml(dest.name)}" class="card-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'">
+          <img src="${safeUrl(imgUrl)}" alt="${escapeHtml(dest.name)}" class="card-img" loading="lazy" onerror="this.src='/images/destinations/rushikonda-beach.jpg'">
           <span class="card-category-badge">${escapeHtml(dest.categoryName || 'Attraction')}</span>
           <button type="button" class="fav-heart-btn ${fav ? 'saved' : ''}" data-fav-key="${escapeHtml(dest.slug || dest.id)}" aria-label="${fav ? 'Remove from saved places' : 'Save destination'}" title="${fav ? 'Saved' : 'Save for later'}">
             ${fav ? '♥' : '♡'}

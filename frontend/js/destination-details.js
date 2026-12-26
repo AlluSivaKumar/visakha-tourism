@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function findLocalDestination(slug) {
   try {
-    const cached = localStorage.getItem('vt_cached_destinations_v2');
+    const cached = localStorage.getItem('vt_cached_destinations_v3');
     if (cached) {
       const list = JSON.parse(cached);
       const found = list.find(d => d.slug === slug);
@@ -120,6 +120,11 @@ async function loadDestinationDetails(slug) {
     const res = await api.get(`/destinations/${encodeURIComponent(slug)}`);
     const serverDest = res.data;
     if (serverDest) {
+      if (localDest && localDest.primaryImageUrl && localDest.primaryImageUrl.startsWith('/images/')) {
+        serverDest.primaryImageUrl = localDest.primaryImageUrl;
+      } else if (serverDest.primaryImageUrl && (serverDest.primaryImageUrl.includes('sl.bing.net') || serverDest.primaryImageUrl.includes('wikimedia.org'))) {
+        serverDest.primaryImageUrl = localDest?.primaryImageUrl || '/images/destinations/rushikonda-beach.jpg';
+      }
       renderDestinationData(serverDest);
     } else if (!localDest) {
       showErrorState('Destination Not Found', 'The requested travel destination could not be found.');
@@ -325,10 +330,15 @@ function loadNearbyAttractions(destinationId, currentLat, currentLng) {
 }
 
 function renderNearbyItems(items, container) {
-  container.innerHTML = items.map(item => `
+  container.innerHTML = items.map(item => {
+    const localMatch = FALLBACK_DESTINATIONS.find(d => d.slug === item.slug || d.id === item.id);
+    const imgUrl = (localMatch && localMatch.primaryImageUrl && localMatch.primaryImageUrl.startsWith('/images/'))
+      ? localMatch.primaryImageUrl
+      : (item.primaryImageUrl || '/images/destinations/rushikonda-beach.jpg');
+    return `
     <div class="nearby-card">
       <div class="nearby-media">
-        <img src="${safeUrl(item.primaryImageUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80'">
+        <img src="${safeUrl(imgUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.src='/images/destinations/rushikonda-beach.jpg'">
         <span class="nearby-distance-badge">📍 ${escapeHtml(item.distanceFormatted || item._distFormatted || 'Nearby')}</span>
       </div>
       <div class="nearby-body">
@@ -346,7 +356,8 @@ function renderNearbyItems(items, container) {
         </div>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function haversineDistance(lat1, lon1, lat2, lon2) {
