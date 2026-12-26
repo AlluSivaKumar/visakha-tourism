@@ -16,7 +16,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Destination Details - Visakha Tourism</title>
-  <meta name="description" content="Discover detailed guides, photos, travel advice, and curated tour packages for premier attractions in Visakhapatnam.">
+  <meta name="description" content="Discover detailed guides, photos, GPS maps, travel advice, and curated tour circuits for premier attractions in Visakhapatnam.">
+  <link rel="canonical" href="https://visakhatourism.in/destination-details.html">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <script>
     (function() {
       try {
@@ -42,9 +44,10 @@
       <ul class="nav-links">
         <li><a href="/index.html" class="nav-link">Home</a></li>
         <li><a href="/destinations.html" class="nav-link">Destinations</a></li>
-        <li><a href="/itineraries.html" class="nav-link">Travel Plans & Budget</a></li>
-        <li><a href="/index.html#highlights" class="nav-link">Highlights</a></li>
-        <li><a href="/index.html#about" class="nav-link">About Vizag</a></li>
+        <li><a href="/itineraries.html" class="nav-link">Travel Plans</a></li>
+        <li><a href="/guides.html" class="nav-link">Travel Guides</a></li>
+        <li><a href="/about.html" class="nav-link">About</a></li>
+        <li><a href="/contact.html" class="nav-link">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -82,7 +85,8 @@
         <div class="detail-card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
             <h2 class="detail-card-title" style="margin-bottom:0; border-bottom:none;">About This Destination</h2>
-            <div style="display:flex; gap:10px;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="detail-fav-btn" type="button" class="btn btn-sm btn-outline detail-fav-btn" title="Save this destination">♡ Save</button>
               <button id="share-btn" class="btn btn-sm btn-outline" title="Share this destination">🔗 Share</button>
               <a id="detail-directions-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" title="Open Google Maps directions">
                 🗺️ Get Directions
@@ -144,10 +148,19 @@
             <!-- Populated dynamically -->
           </div>
         </div>
+
+        <!-- Optional Google AdSense Placement (hidden until configured) -->
+        <div class="ad-slot" data-ad-slot-name="destinationBanner" data-ad-format="auto" style="margin-top:20px;"></div>
       </div>
 
       <!-- Sidebar Column -->
       <div>
+        <!-- Embedded Location Map -->
+        <div class="detail-card">
+          <h3 class="detail-card-title">Location Map</h3>
+          <div id="detail-mini-map" class="detail-mini-map"></div>
+        </div>
+
         <!-- Quick Facts Card -->
         <div class="detail-card">
           <h3 class="detail-card-title">Essential Visitor Facts</h3>
@@ -197,6 +210,22 @@
             Open Google Maps Directions
           </a>
         </div>
+
+        <!-- Personal Trip Notes (Stored Privately on Device) -->
+        <div class="detail-card">
+          <h3 class="detail-card-title">My Trip Notes</h3>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+            Jot down timing reminders, food spots, or checklist items for this place (saved privately in your browser).
+          </p>
+          <textarea id="personal-trip-note" class="form-textarea" rows="3" placeholder="e.g. Reach before 4:30 PM for sunset..."></textarea>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+            <span id="trip-note-status" style="font-size:0.78rem; color:var(--secondary); font-weight:600;"></span>
+            <button id="save-trip-note-btn" type="button" class="btn btn-sm btn-outline">Save Note</button>
+          </div>
+        </div>
+
+        <!-- Optional Sidebar AdSense Placement -->
+        <div class="ad-slot" data-ad-slot-name="destinationSidebar" data-ad-format="auto"></div>
       </div>
     </div>
   </main>
@@ -232,11 +261,12 @@
         </div>
 
         <div>
-          <h4 class="footer-title">Management</h4>
+          <h4 class="footer-title">Information & Legal</h4>
           <ul class="footer-links">
-            <li><a href="/admin-login.html">Administrator Login</a></li>
-            <li><a href="/admin-dashboard.html">Admin Dashboard</a></li>
-            <li><a href="/admin-destinations.html">Manage Destinations</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms & Disclaimer</a></li>
           </ul>
         </div>
 
@@ -244,33 +274,24 @@
           <h4 class="footer-title">Contact</h4>
           <ul class="footer-links">
             <li><span style="color:#cbd5e1;">📍 Gajuwaka, Visakhapatnam, AP</span></li>
-            <li><span style="color:#cbd5e1;">✉ sivakumarallu4@gmail.com</span></li>
-            <li><span style="color:#cbd5e1;">✉ rakeshparagada2004@gmail.com</span></li>
-            <li><span style="color:#cbd5e1;">📞 +91 6281429422</span></li>
+            <li><a href="mailto:sivakumarallu4@gmail.com">✉ sivakumarallu4@gmail.com</a></li>
+            <li><a href="tel:+916281429422">📞 +91 6281429422</a></li>
+            <li><a href="/admin-login.html">Admin Portal</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 Visakha Tourism Application. Developed & Managed by Siva Kumar Allu and Rakesh Paragada</p>
+        <p>© 2026 Visakha Tourism. Developed & Managed by Siva Kumar Allu and Rakesh Paragada.</p>
       </div>
     </div>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
   <script type="module" src="/js/auth.js"></script>
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/ads.js"></script>
   <script type="module" src="/js/destination-details.js"></script>
-  <script>
-    // Sync sidebar directions button with main directions button
-    const observer = new MutationObserver(() => {
-      const mainBtn = document.getElementById('detail-directions-btn');
-      const sideBtn = document.getElementById('sidebar-directions-btn');
-      if (mainBtn && sideBtn && mainBtn.href) {
-        sideBtn.href = mainBtn.href;
-      }
-    });
-    const target = document.getElementById('detail-directions-btn');
-    if (target) observer.observe(target, { attributes: true, attributeFilter: ['href'] });
-  </script>
   <script type="module" src="/js/theme.js"></script>
 </body>
 </html>

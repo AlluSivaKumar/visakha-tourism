@@ -16,7 +16,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Travel Itineraries & Budget Planner - Visakha Tourism</title>
-  <meta name="description" content="Curated 2, 3, 4, and 5-day Visakhapatnam itineraries arranged in optimal geographic order with smart budget management and transport advice.">
+  <meta name="description" content="Curated 2, 3, 4, and 5-day Visakhapatnam itineraries arranged in optimal geographic order with smart budget management, printable schedules, and transport advice.">
+  <link rel="canonical" href="https://visakhatourism.in/itineraries.html">
     <script>
     (function() {
       try {
@@ -302,7 +303,9 @@
         <li><a href="/index.html" class="nav-link">Home</a></li>
         <li><a href="/destinations.html" class="nav-link">Destinations</a></li>
         <li><a href="/itineraries.html" class="nav-link active">Travel Plans</a></li>
-        <li><a href="/index.html#highlights" class="nav-link">Highlights</a></li>
+        <li><a href="/guides.html" class="nav-link">Travel Guides</a></li>
+        <li><a href="/about.html" class="nav-link">About</a></li>
+        <li><a href="/contact.html" class="nav-link">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -377,12 +380,13 @@
         <!-- Group Size Selector -->
         <div>
           <label style="display:block; font-size:0.88rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px;">
-            2. Select Group Size:
+            2. Select Group Size (1–20):
           </label>
-          <div class="calculator-toggle-group">
-            <button class="calc-btn group-size-btn" data-size="1">Solo (1 Person)</button>
-            <button class="calc-btn group-size-btn active" data-size="2">Couple (2 Persons)</button>
-            <button class="calc-btn group-size-btn" data-size="4">Family (4 Persons)</button>
+          <div class="calculator-toggle-group" style="align-items:center;">
+            <button type="button" class="calc-btn group-size-btn" data-size="1">Solo (1)</button>
+            <button type="button" class="calc-btn group-size-btn active" data-size="2">Couple (2)</button>
+            <button type="button" class="calc-btn group-size-btn" data-size="4">Family (4)</button>
+            <input type="number" id="custom-group-size-input" class="form-input" min="1" max="20" value="2" aria-label="Custom number of travelers" style="width:74px; padding:7px 10px; font-weight:700;">
           </div>
         </div>
       </div>
@@ -390,14 +394,16 @@
       <!-- Live Budget Summary Display -->
       <div class="budget-summary-box">
         <div>
-          <div style="font-size:0.88rem; font-weight:700; color:#0369a1; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px;">
+          <div style="font-size:0.88rem; font-weight:700; color:var(--primary-dark); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px;">
             Estimated Total Tour Expense
           </div>
           <div id="budget-total-cost" class="budget-total-val">₹13,000</div>
-          <div id="budget-per-person" style="font-size:0.88rem; color:#0284c7; font-weight:600;"></div>
+          <div id="budget-per-person" style="font-size:0.88rem; color:var(--primary); font-weight:600;"></div>
         </div>
-        <div style="text-align:right;">
-          <a href="#day-plans-timeline" class="btn btn-primary btn-sm">Explore Day Schedule ↓</a>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" id="share-itinerary-btn" class="btn btn-outline btn-sm no-print">🔗 Share Plan</button>
+          <button type="button" id="print-itinerary-btn" class="btn btn-outline btn-sm no-print">🖨️ Print / Save PDF</button>
+          <a href="#day-plans-timeline" class="btn btn-primary btn-sm no-print">Explore Day Schedule ↓</a>
         </div>
       </div>
 
@@ -430,16 +436,16 @@
     </div>
 
     <!-- Geographic Route Strategy Card -->
-    <div style="background:#f8fafc; border:1px dashed #0284c7; border-radius:var(--radius-lg); padding:24px 28px; margin-bottom:36px; display:flex; align-items:flex-start; gap:16px;">
+    <div class="route-strategy-box">
       <div style="font-size:2rem;">🧭</div>
       <div>
         <h4 style="font-size:1.1rem; font-weight:800; color:var(--text-main); margin-bottom:6px;">
           Why This Geographic Sequencing?
         </h4>
         <p style="font-size:0.92rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
-          All itineraries are engineered along linear natural corridors (South Beach Road $\rightarrow$ Kailasagiri $\rightarrow$ Bheemili Marine Highway $\rightarrow$ Ananthagiri Ghats). By avoiding zigzagging across urban traffic, you save <strong>3 to 4 hours of travel time per day</strong>.
+          All itineraries are engineered along linear natural corridors (South Beach Road → Kailasagiri → Bheemili Marine Highway → Ananthagiri Ghats). By avoiding zigzagging across urban traffic, you save <strong>3 to 4 hours of travel time per day</strong>.
         </p>
-        <div style="font-size:0.88rem; font-weight:600; color:#0284c7;">
+        <div style="font-size:0.88rem; font-weight:600; color:var(--primary);">
           Primary Transit Recommendation: <span id="primary-transport-recommendation" style="color:var(--text-main); font-weight:700;"></span>
         </div>
         <ul id="transit-tips-container" style="list-style:none; padding:0; margin-top:8px; font-size:0.85rem; color:var(--text-muted);">
@@ -447,6 +453,9 @@
         </ul>
       </div>
     </div>
+
+    <!-- Optional Google AdSense Placement (hidden until configured) -->
+    <div class="ad-slot" data-ad-slot-name="itineraryBanner" data-ad-format="auto" style="margin-bottom:28px;"></div>
 
     <!-- Day-by-Day Detailed Schedule -->
     <div id="day-plans-timeline">
@@ -493,12 +502,12 @@
         </div>
 
         <div>
-          <h4 class="footer-title">Explore</h4>
+          <h4 class="footer-title">Information & Legal</h4>
           <ul class="footer-links">
-            <li><a href="/destinations.html">All 55+ Destinations</a></li>
-            <li><a href="/destinations.html?category=1">Beaches</a></li>
-            <li><a href="/destinations.html?category=2">Hills & Nature</a></li>
-            <li><a href="/admin-login.html">Admin Portal</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms & Disclaimer</a></li>
           </ul>
         </div>
 
@@ -506,20 +515,22 @@
           <h4 class="footer-title">Contact & Help</h4>
           <ul class="footer-links">
             <li><span style="color:#cbd5e1;">📍 Gajuwaka, Visakhapatnam, AP</span></li>
-            <li><span style="color:#cbd5e1;">✉ sivakumarallu4@gmail.com</span></li>
-            <li><span style="color:#cbd5e1;">✉ rakeshparagada2004@gmail.com</span></li>
-            <li><span style="color:#cbd5e1;">📞 +91 6281429422</span></li>
+            <li><a href="mailto:sivakumarallu4@gmail.com">✉ sivakumarallu4@gmail.com</a></li>
+            <li><a href="tel:+916281429422">📞 +91 6281429422</a></li>
+            <li><a href="/admin-login.html">Admin Portal</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 Visakha Tourism Application. Developed & Managed by Siva Kumar Allu and Rakesh Paragada</p>
+        <p>© 2026 Visakha Tourism. Developed & Managed by Siva Kumar Allu and Rakesh Paragada.</p>
       </div>
     </div>
   </footer>
 
   <script type="module" src="/js/auth.js"></script>
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/ads.js"></script>
   <script type="module" src="/js/itineraries.js"></script>
   <script type="module" src="/js/theme.js"></script>
 </body>

@@ -18,11 +18,14 @@ public class MailConfig {
     @Value("${spring.mail.port:587}")
     private int port;
 
-    @Value("${spring.mail.username:sivakumarallu4@gmail.com}")
+    @Value("${spring.mail.username:}")
     private String username;
 
-    @Value("${spring.mail.password:ngoxdhtmsakhlcir}")
+    @Value("${spring.mail.password:}")
     private String password;
+
+    @Value("${SMTP_SSL_TRUST:smtp.gmail.com}")
+    private String sslTrust;
 
     @Bean
     @Primary
@@ -38,7 +41,7 @@ public class MailConfig {
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.starttls.enable", "true");
         props.put("mail.smtp.starttls.required", "true");
-        props.put("mail.smtp.ssl.trust", "*");
+        props.put("mail.smtp.ssl.trust", sslTrust);
         props.put("mail.smtp.ssl.protocols", "TLSv1.2 TLSv1.3");
         props.put("mail.smtp.connectiontimeout", "10000");
         props.put("mail.smtp.timeout", "10000");

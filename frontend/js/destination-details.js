@@ -1,9 +1,12 @@
-// Visakha Tourism Destination Details Page Controller (Instant Cache-First Architecture)
+// Visakha Tourism Destination Details Page Controller
+// Features: Instant cache-first render, Save Favorite button, Embedded Leaflet Map, Personal Trip Notes, XSS-safe rendering.
 
 import { api, showToast } from './api.js';
 import { FALLBACK_DESTINATIONS } from './destinations-data.js';
+import { escapeHtml, safeUrl, isFavorite, toggleFavorite } from './utils.js';
 
 let currentDestination = null;
+let detailMap = null;
 
 document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(window.location.search);
@@ -33,100 +36,89 @@ function findLocalDestination(slug) {
 
 function renderDestinationData(dest) {
   currentDestination = dest;
-
-  // Set page title
   document.title = `${dest.name} - Visakha Tourism`;
 
-  // Render Hero Banner
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = `https://visakhatourism.in/destination-details.html?slug=${encodeURIComponent(dest.slug)}`;
+
   const heroImg = document.getElementById('detail-hero-img');
-  if (heroImg) heroImg.src = dest.primaryImageUrl;
+  if (heroImg) {
+    heroImg.src = safeUrl(dest.primaryImageUrl);
+    heroImg.alt = dest.name || 'Destination image';
+  }
 
-  const titleEl = document.getElementById('detail-title');
-  if (titleEl) titleEl.textContent = dest.name;
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text || '';
+  };
 
-  const catBadge = document.getElementById('detail-category-badge');
-  if (catBadge) catBadge.textContent = dest.categoryName || dest.category?.name || 'Attraction';
+  setText('detail-title', dest.name);
+  setText('detail-category-badge', dest.categoryName || dest.category?.name || 'Attraction');
+  setText('detail-address', dest.address);
+  setText('detail-description', dest.fullDescription || dest.shortDescription);
+  setText('fact-hours', dest.openingHours || 'Open daily');
+  setText('fact-price', dest.ticketPrice || 'Free entry / Nominal');
+  setText('fact-best-time', dest.bestTimeToVisit || 'October to March');
+  setText('fact-coords', (dest.latitude && dest.longitude) ? `${dest.latitude}° N, ${dest.longitude}° E (Verified GPS)` : '17.7° N, 83.3° E');
 
-  const addrEl = document.getElementById('detail-address');
-  if (addrEl) addrEl.textContent = dest.address;
-
-  // Directions Button
+  const dirUrl = safeUrl(dest.directionsUrl || (`https://www.google.com/maps/dir/?api=1&destination=${dest.latitude},${dest.longitude}`));
   const directionsBtn = document.getElementById('detail-directions-btn');
   if (directionsBtn) {
-    directionsBtn.href = dest.directionsUrl || (`https://www.google.com/maps/dir/?api=1&destination=${dest.latitude},${dest.longitude}`);
+    directionsBtn.href = dirUrl;
     directionsBtn.title = `Get directions to ${dest.name} on Google Maps`;
   }
+  const sideBtn = document.getElementById('sidebar-directions-btn');
+  if (sideBtn) sideBtn.href = dirUrl;
 
-  // Description
-  const descEl = document.getElementById('detail-description');
-  if (descEl) descEl.textContent = dest.fullDescription || dest.shortDescription;
-
-  // Key facts
-  const hoursEl = document.getElementById('fact-hours');
-  if (hoursEl) hoursEl.textContent = dest.openingHours || 'Open daily';
-
-  const priceEl = document.getElementById('fact-price');
-  if (priceEl) priceEl.textContent = dest.ticketPrice || 'Free entry / Nominal';
-
-  const bestTimeEl = document.getElementById('fact-best-time');
-  if (bestTimeEl) bestTimeEl.textContent = dest.bestTimeToVisit || 'October to March';
-
-  // GPS Coordinates
-  const coordsEl = document.getElementById('fact-coords');
-  if (coordsEl) {
-    if (dest.latitude && dest.longitude) {
-      coordsEl.textContent = `${dest.latitude}° N, ${dest.longitude}° E (Verified GPS)`;
-    } else {
-      coordsEl.textContent = '17.7° N, 83.3° E';
-    }
+  // Favorite button wiring
+  const favBtn = document.getElementById('detail-fav-btn');
+  if (favBtn) {
+    const key = dest.slug || dest.id;
+    const syncFavBtn = () => {
+      const saved = isFavorite(key);
+      favBtn.classList.toggle('saved', saved);
+      favBtn.textContent = saved ? '♥ Saved' : '♡ Save';
+    };
+    syncFavBtn();
+    favBtn.onclick = () => {
+      const added = toggleFavorite(key);
+      syncFavBtn();
+      showToast(added ? 'Saved to your trip wishlist!' : 'Removed from saved places.', 'info', 2500);
+    };
   }
 
-  // Things to Do Card
+  // Things to Do
   const thingsCard = document.getElementById('things-to-do-card');
   const thingsText = document.getElementById('detail-things-to-do');
   if (thingsCard && thingsText) {
-    if (dest.thingsToDo) {
-      thingsText.textContent = dest.thingsToDo;
-      thingsCard.style.display = 'block';
-    } else {
-      thingsCard.style.display = 'none';
-    }
+    thingsCard.style.display = dest.thingsToDo ? 'block' : 'none';
+    if (dest.thingsToDo) thingsText.textContent = dest.thingsToDo;
   }
 
-  // Travel Tips Card
+  // Travel Tips
   const tipsCard = document.getElementById('travel-tips-card');
   const tipsText = document.getElementById('detail-travel-tips');
   if (tipsCard && tipsText) {
-    if (dest.travelTips) {
-      tipsText.textContent = dest.travelTips;
-      tipsCard.style.display = 'block';
-    } else {
-      tipsCard.style.display = 'none';
-    }
+    tipsCard.style.display = dest.travelTips ? 'block' : 'none';
+    if (dest.travelTips) tipsText.textContent = dest.travelTips;
   }
 
-  // Photo Gallery
   renderGallery(dest.photos, dest.primaryImageUrl, dest.name);
-
-  // Curated Tour Packages
   renderTourPackages(dest);
-
-  // Nearby attractions
+  renderDetailMiniMap(dest);
+  initPersonalTripNotes(dest.slug || dest.id);
   loadNearbyAttractions(dest.id, dest.latitude, dest.longitude);
 }
 
 async function loadDestinationDetails(slug) {
-  // 1. Instant render from verified cache (0ms!)
   const localDest = findLocalDestination(slug);
   if (localDest) {
     renderDestinationData(localDest);
   }
 
-  // 2. Background sync with backend for fresh media / admin updates
   try {
-    const res = await api.get(`/destinations/${slug}`);
+    const res = await api.get(`/destinations/${encodeURIComponent(slug)}`);
     const serverDest = res.data;
-
     if (serverDest) {
       renderDestinationData(serverDest);
     } else if (!localDest) {
@@ -137,6 +129,60 @@ async function loadDestinationDetails(slug) {
       showErrorState('Failed to Load Destination', 'We could not connect to the server. Please try again later.');
     }
   }
+}
+
+function renderDetailMiniMap(dest) {
+  const mapEl = document.getElementById('detail-mini-map');
+  if (!mapEl) return;
+
+  const lat = parseFloat(dest.latitude);
+  const lng = parseFloat(dest.longitude);
+  if (Number.isNaN(lat) || Number.isNaN(lng) || typeof window.L === 'undefined') {
+    mapEl.style.display = 'none';
+    return;
+  }
+
+  mapEl.style.display = 'block';
+  if (detailMap) {
+    detailMap.remove();
+    detailMap = null;
+  }
+
+  detailMap = window.L.map(mapEl, { scrollWheelZoom: false }).setView([lat, lng], 13);
+  window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(detailMap);
+
+  window.L.marker([lat, lng])
+    .addTo(detailMap)
+    .bindPopup(`<strong>${escapeHtml(dest.name)}</strong><br>${escapeHtml(dest.address || '')}`)
+    .openPopup();
+}
+
+function initPersonalTripNotes(slugKey) {
+  const textarea = document.getElementById('personal-trip-note');
+  const saveBtn = document.getElementById('save-trip-note-btn');
+  const statusEl = document.getElementById('trip-note-status');
+  if (!textarea || !saveBtn) return;
+
+  const storageKey = `vt_note_${slugKey}`;
+  try {
+    textarea.value = localStorage.getItem(storageKey) || '';
+  } catch (e) {}
+
+  saveBtn.onclick = () => {
+    try {
+      localStorage.setItem(storageKey, textarea.value.trim());
+      if (statusEl) {
+        statusEl.textContent = 'Saved privately on this device.';
+        setTimeout(() => { statusEl.textContent = ''; }, 2500);
+      }
+      showToast('Personal trip note saved!', 'success', 2000);
+    } catch (e) {
+      showToast('Could not save note in browser storage.', 'error');
+    }
+  };
 }
 
 function renderTourPackages(dest) {
@@ -153,14 +199,14 @@ function renderTourPackages(dest) {
       title: 'Vizag City Heritage & Coastal Day Tour',
       duration: '1 Full Day (8:00 AM – 7:30 PM)',
       price: '₹1,499',
-      priceSub: 'per person (Private AC Cab included)',
+      priceSub: 'est. per person (Private AC Cab)',
       highlights: [
         'Explore Ramakrishna Beach, Submarine Museum & Aircraft Museum',
         'Panoramic views from Kailasagiri Hill via passenger ropeway',
         'Visit ancient Buddhist monastery Thotlakonda & Rushikonda Beach',
         'All entry passes, AC private transport & coastal lunch included'
       ],
-      whatsappMsg: `Hello Siva Kumar & Rakesh, I want to book the "Vizag City Heritage & Coastal Day Tour" for ${dest.name}. Please share availability.`
+      whatsappMsg: `Hello Visakha Tourism, I want to inquire about the "Vizag City Heritage & Coastal Day Tour" including ${dest.name}.`
     },
     {
       badge: 'Hill Station & Nature',
@@ -168,14 +214,14 @@ function renderTourPackages(dest) {
       title: 'Araku Valley & Borra Caves Mountain Expedition',
       duration: '2 Days / 1 Night Hill Resort Stay',
       price: '₹3,999',
-      priceSub: 'per person (Scenic Vistadome Train + Resort)',
+      priceSub: 'est. per person (Train + Stay)',
       highlights: [
-        'Scenic Vistadome glass-ceiling train through 54 mountain tunnels',
+        'Scenic Vistadome glass-ceiling train through 58 mountain tunnels',
         'Explore million-year-old Borra Caves and Katiki forest waterfalls',
         'Coffee plantation walk, Padmapuram Botanical Gardens & Tribal Museum',
-        'Hilltop resort stay with campfire and authentic Andhra meals'
+        'Hilltop resort stay with authentic Andhra meals'
       ],
-      whatsappMsg: `Hello Siva Kumar & Rakesh, I am interested in the 2-Day "Araku Valley & Borra Caves Expedition" related to ${dest.name}. Please provide details.`
+      whatsappMsg: `Hello Visakha Tourism, I am interested in the 2-Day "Araku Valley & Borra Caves Expedition" related to ${dest.name}.`
     },
     {
       badge: 'Winter Special',
@@ -183,14 +229,14 @@ function renderTourPackages(dest) {
       title: 'Eastern Ghats Mist & Lambasingi Winter Circuit',
       duration: '3 Days / 2 Nights Scenic Adventure',
       price: '₹6,499',
-      priceSub: 'per person (Valley Cottages + Sunrise Trek)',
+      priceSub: 'est. per person (Valley Cottages + Trek)',
       highlights: [
         'Experience Lambasingi mist orchards ("Kashmir of Andhra Pradesh")',
         'Vanjangi cloud-ocean sunrise trek with experienced guide',
         'Visit sacred Sri Varaha Lakshmi Narasimha Temple at Simhachalam',
-        'All transfers in private SUV, valley cottage stay & gourmet feasts'
+        'Private SUV transfers and valley cottage stay'
       ],
-      whatsappMsg: `Hello Siva Kumar & Rakesh, I want to inquire about the 3-Day "Eastern Ghats Mist & Lambasingi Tour" for ${dest.name}.`
+      whatsappMsg: `Hello Visakha Tourism, I want to inquire about the 3-Day "Eastern Ghats Mist & Lambasingi Tour" including ${dest.name}.`
     }
   ];
 
@@ -198,28 +244,28 @@ function renderTourPackages(dest) {
     <div class="package-card">
       <div class="package-header">
         <div>
-          <span class="package-badge ${pkg.badgeClass}">${pkg.badge}</span>
-          <h3 class="package-title">${pkg.title}</h3>
-          <div class="package-duration">⏱ ${pkg.duration}</div>
+          <span class="package-badge ${pkg.badgeClass}">${escapeHtml(pkg.badge)}</span>
+          <h3 class="package-title">${escapeHtml(pkg.title)}</h3>
+          <div class="package-duration">⏱ ${escapeHtml(pkg.duration)}</div>
         </div>
         <div class="package-price">
-          <div class="package-price-val">${pkg.price}</div>
-          <div class="package-price-sub">${pkg.priceSub}</div>
+          <div class="package-price-val">${escapeHtml(pkg.price)}</div>
+          <div class="package-price-sub">${escapeHtml(pkg.priceSub)}</div>
         </div>
       </div>
 
       <ul class="package-highlights">
-        ${pkg.highlights.map(h => `<li>${h}</li>`).join('')}
+        ${pkg.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}
       </ul>
 
-      <div class="package-actions">
-        <a href="https://wa.me/${adminWhatsApp}?text=${encodeURIComponent(pkg.whatsappMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" style="background:#25D366; border-color:#25D366; display:inline-flex; align-items:center; gap:6px;">
-          💬 Book / Inquire via WhatsApp
+      <div class="package-actions" style="flex-wrap:wrap;">
+        <a href="https://wa.me/${adminWhatsApp}?text=${encodeURIComponent(pkg.whatsappMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" style="background:#16a34a; border-color:#16a34a;">
+          💬 Inquire via WhatsApp
         </a>
-        <a href="mailto:${adminEmails}?subject=Tour%20Package%20Inquiry:%20${encodeURIComponent(pkg.title)}&body=${encodeURIComponent(pkg.whatsappMsg)}" class="btn btn-sm btn-outline">
-          ✉ Inquire via Email
+        <a href="mailto:${adminEmails}?subject=${encodeURIComponent('Tour Package Inquiry: ' + pkg.title)}&body=${encodeURIComponent(pkg.whatsappMsg)}" class="btn btn-sm btn-outline">
+          ✉ Email
         </a>
-        <a href="tel:+916281429422" class="btn btn-sm btn-outline" title="Call Visakha Tourism Concierge">
+        <a href="tel:+916281429422" class="btn btn-sm btn-outline">
           📞 +91 6281429422
         </a>
       </div>
@@ -244,18 +290,23 @@ function renderGallery(photos, primaryUrl, destName) {
 
   if (galleryCard) galleryCard.style.display = 'block';
   galleryContainer.innerHTML = allPhotos.map(photo => `
-    <div class="gallery-item" onclick="window.openLightbox('${photo.imageUrl}')">
-      <img src="${photo.imageUrl}" alt="${photo.altText || destName}" loading="lazy" onerror="this.src='${primaryUrl}'">
+    <div class="gallery-item" data-img-url="${safeUrl(photo.imageUrl)}">
+      <img src="${safeUrl(photo.imageUrl)}" alt="${escapeHtml(photo.altText || destName)}" loading="lazy" onerror="this.src='${safeUrl(primaryUrl)}'">
     </div>
   `).join('');
+
+  galleryContainer.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+      window.openLightbox(item.dataset.imgUrl);
+    });
+  });
 }
 
 function loadNearbyAttractions(destinationId, currentLat, currentLng) {
   const container = document.getElementById('nearby-grid');
   if (!container) return;
 
-  // Immediate local calculation using Haversine formula
-  const others = FALLBACK_DESTINATIONS.filter(d => d.id !== destinationId);
+  const others = FALLBACK_DESTINATIONS.filter(d => d.id !== destinationId).map(d => ({ ...d }));
   if (currentLat && currentLng) {
     others.forEach(d => {
       d._dist = haversineDistance(currentLat, currentLng, d.latitude, d.longitude);
@@ -264,11 +315,9 @@ function loadNearbyAttractions(destinationId, currentLat, currentLng) {
     others.sort((a, b) => a._dist - b._dist);
   }
 
-  const nearby = others.slice(0, 4);
-  renderNearbyItems(nearby, container);
+  renderNearbyItems(others.slice(0, 4), container);
 
-  // Background server fetch
-  api.get(`/destinations/${destinationId}/nearby?limit=4`).then(res => {
+  api.get(`/destinations/${encodeURIComponent(destinationId)}/nearby?limit=4`).then(res => {
     if (res.data && res.data.length > 0) {
       renderNearbyItems(res.data, container);
     }
@@ -279,19 +328,19 @@ function renderNearbyItems(items, container) {
   container.innerHTML = items.map(item => `
     <div class="nearby-card">
       <div class="nearby-media">
-        <img src="${item.primaryImageUrl}" alt="${item.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80'">
-        <span class="nearby-distance-badge">📍 ${item.distanceFormatted || item._distFormatted || 'Nearby'}</span>
+        <img src="${safeUrl(item.primaryImageUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80'">
+        <span class="nearby-distance-badge">📍 ${escapeHtml(item.distanceFormatted || item._distFormatted || 'Nearby')}</span>
       </div>
       <div class="nearby-body">
         <h4 class="nearby-title">
-          <a href="/destination-details.html?slug=${item.slug}">${item.name}</a>
+          <a href="/destination-details.html?slug=${encodeURIComponent(item.slug)}">${escapeHtml(item.name)}</a>
         </h4>
-        <p class="nearby-desc">${item.shortDescription}</p>
+        <p class="nearby-desc">${escapeHtml(item.shortDescription)}</p>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;">
-          <a href="${item.directionsUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem;font-weight:600;color:var(--primary);">
+          <a href="${safeUrl(item.directionsUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem;font-weight:600;color:var(--primary);">
             🗺️ Map Directions
           </a>
-          <a href="/destination-details.html?slug=${item.slug}" class="btn btn-sm btn-outline">
+          <a href="/destination-details.html?slug=${encodeURIComponent(item.slug)}" class="btn btn-sm btn-outline">
             View
           </a>
         </div>
@@ -301,36 +350,33 @@ function renderNearbyItems(items, container) {
 }
 
 function haversineDistance(lat1, lon1, lat2, lon2) {
-  const R = 6371; // Earth's radius in km
+  const R = 6371;
   const dLat = (lat2 - lat1) * Math.PI / 180;
   const dLon = (lon2 - lon1) * Math.PI / 180;
-  const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-            Math.sin(dLon/2) * Math.sin(dLon/2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-  return R * c;
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 }
 
 function initShareButton() {
   const shareBtn = document.getElementById('share-btn');
-  if (shareBtn) {
-    shareBtn.addEventListener('click', async () => {
+  if (!shareBtn) return;
+
+  shareBtn.addEventListener('click', async () => {
+    try {
       if (navigator.share) {
-        try {
-          await navigator.share({
-            title: document.title,
-            text: `Explore ${document.title} on Visakha Tourism!`,
-            url: window.location.href
-          });
-        } catch (e) {
-          // ignore share cancel
-        }
+        await navigator.share({
+          title: document.title,
+          text: `Explore ${document.title} on Visakha Tourism!`,
+          url: window.location.href
+        });
       } else {
         await navigator.clipboard.writeText(window.location.href);
         showToast('Destination link copied to clipboard!', 'success');
       }
-    });
-  }
+    } catch (e) {}
+  });
 }
 
 function initLightbox() {
@@ -338,7 +384,7 @@ function initLightbox() {
     const modal = document.getElementById('lightbox-modal');
     const img = document.getElementById('lightbox-img');
     if (modal && img) {
-      img.src = imageUrl;
+      img.src = safeUrl(imageUrl);
       modal.classList.add('active');
     }
   };
@@ -360,8 +406,8 @@ function showErrorState(title, message) {
       <div class="container" style="padding: 80px 20px;">
         <div class="state-message">
           <div class="state-icon">🏖️</div>
-          <h2 class="state-title">${title}</h2>
-          <p class="state-desc">${message}</p>
+          <h2 class="state-title">${escapeHtml(title)}</h2>
+          <p class="state-desc">${escapeHtml(message)}</p>
           <a href="/destinations.html" class="btn btn-primary">Browse All Destinations</a>
         </div>
       </div>

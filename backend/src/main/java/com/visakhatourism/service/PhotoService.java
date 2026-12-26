@@ -119,20 +119,24 @@ public class PhotoService {
         if (imageUrl == null || imageUrl.isBlank()) {
             throw new BadRequestException("Image URL is required");
         }
+        String sanitizedUrl = imageUrl.trim();
+        if (!sanitizedUrl.startsWith("https://") && !sanitizedUrl.startsWith("http://") && !sanitizedUrl.startsWith("/uploads/")) {
+            throw new BadRequestException("Image URL must use https://, http://, or a relative /uploads/ path");
+        }
 
         List<DestinationPhoto> existingPhotos = photoRepository.findByDestinationId(destinationId);
         int displayOrder = existingPhotos.size() + 1;
 
         if (isPrimary || existingPhotos.isEmpty()) {
             clearPrimaryFlag(existingPhotos);
-            destination.setPrimaryImageUrl(imageUrl.trim());
+            destination.setPrimaryImageUrl(sanitizedUrl);
             destinationRepository.save(destination);
             isPrimary = true;
         }
 
         DestinationPhoto photo = new DestinationPhoto(
                 destination,
-                imageUrl.trim(),
+                sanitizedUrl,
                 caption != null ? caption.trim() : destination.getName(),
                 altText != null ? altText.trim() : destination.getName(),
                 isPrimary,
@@ -148,13 +152,16 @@ public class PhotoService {
         DestinationPhoto photo = photoRepository.findById(photoId)
                 .orElseThrow(() -> new ResourceNotFoundException("Photo not found with id: " + photoId));
 
-        // Delete physical file if it was a local upload
+        // Delete physical file if it was a local upload (with path traversal protection)
         if (photo.getImageUrl() != null && photo.getImageUrl().startsWith("/uploads/destinations/")) {
             String filename = photo.getImageUrl().replace("/uploads/destinations/", "");
-            Path filePath = Paths.get(uploadDir, "destinations", filename).toAbsolutePath().normalize();
-            try {
-                Files.deleteIfExists(filePath);
-            } catch (IOException ignored) {}
+            Path baseDir = Paths.get(uploadDir, "destinations").toAbsolutePath().normalize();
+            Path filePath = baseDir.resolve(filename).normalize();
+            if (filePath.startsWith(baseDir)) {
+                try {
+                    Files.deleteIfExists(filePath);
+                } catch (IOException ignored) {}
+            }
         }
 
         Destination destination = photo.getDestination();

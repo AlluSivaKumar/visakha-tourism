@@ -1,13 +1,16 @@
 // Visakha Tourism Main Homepage Controller (Instant Render Architecture)
 
-import { api } from './api.js';
+import { api, showToast } from './api.js';
 import { FALLBACK_CATEGORIES } from './categories-data.js';
 import { FALLBACK_DESTINATIONS } from './destinations-data.js';
+import { TRAVEL_GUIDES } from './guides-data.js';
+import { escapeHtml, safeUrl, isFavorite, toggleFavorite } from './utils.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeroSearch();
   loadHomepageCategories();
   loadFeaturedDestinations();
+  renderLatestGuides();
 });
 
 function initHeroSearch() {
@@ -18,11 +21,9 @@ function initHeroSearch() {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const query = input.value.trim();
-      if (query) {
-        window.location.href = `/destinations.html?search=${encodeURIComponent(query)}`;
-      } else {
-        window.location.href = '/destinations.html';
-      }
+      window.location.href = query
+        ? `/destinations.html?search=${encodeURIComponent(query)}`
+        : '/destinations.html';
     });
   }
 }
@@ -42,9 +43,9 @@ function renderCategoriesList(categories, container) {
   container.innerHTML = categories.map(cat => {
     const emoji = iconMap[cat.slug] || '📍';
     return `
-      <a href="/destinations.html?category=${cat.id}" class="category-card">
+      <a href="/destinations.html?category=${encodeURIComponent(cat.id)}" class="category-card">
         <div class="category-icon">${emoji}</div>
-        <span class="category-name">${cat.name}</span>
+        <span class="category-name">${escapeHtml(cat.name)}</span>
       </a>
     `;
   }).join('');
@@ -54,61 +55,79 @@ async function loadHomepageCategories() {
   const container = document.getElementById('categories-container');
   if (!container) return;
 
-  // Immediately render verified fallback categories so user never sees "Unable to load categories"
   renderCategoriesList(FALLBACK_CATEGORIES, container);
 
   try {
     const res = await api.get('/categories');
     const categories = res.data || [];
-    if (categories && categories.length > 0) {
+    if (categories.length > 0) {
       renderCategoriesList(categories, container);
     }
   } catch (err) {
-    console.warn('Backend categories endpoint warming up, fallback active:', err);
+    console.debug('Backend categories endpoint warming up, fallback active');
   }
 }
 
 function renderFeaturedGrid(destinations, container) {
   if (!container || !destinations || destinations.length === 0) return;
 
-  container.innerHTML = destinations.slice(0, 6).map(dest => `
-    <div class="destination-card">
-      <div class="card-media">
-        <img src="${dest.primaryImageUrl}" alt="${dest.name}" class="card-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'">
-        <span class="card-category-badge">${dest.categoryName || 'Attraction'}</span>
-        <span class="card-featured-badge">★ Featured</span>
-      </div>
-      <div class="card-body">
-        <h3 class="card-title">
-          <a href="/destination-details.html?slug=${dest.slug}">${dest.name}</a>
-        </h3>
-        <div class="card-location">
-          <span>📍</span>
-          <span>${dest.address}</span>
+  container.innerHTML = destinations.slice(0, 6).map(dest => {
+    const fav = isFavorite(dest.slug || dest.id);
+    const dirUrl = safeUrl(
+      dest.directionsUrl || (`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest.address || dest.name)}`)
+    );
+    return `
+      <div class="destination-card">
+        <div class="card-media">
+          <img src="${safeUrl(dest.primaryImageUrl)}" alt="${escapeHtml(dest.name)}" class="card-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'">
+          <span class="card-category-badge">${escapeHtml(dest.categoryName || 'Attraction')}</span>
+          <button type="button" class="fav-heart-btn ${fav ? 'saved' : ''}" data-fav-key="${escapeHtml(dest.slug || dest.id)}" aria-label="${fav ? 'Remove from saved places' : 'Save destination'}" title="${fav ? 'Saved' : 'Save for later'}">
+            ${fav ? '♥' : '♡'}
+          </button>
+          <span class="card-featured-badge">★ Featured</span>
         </div>
-        <p class="card-desc">${dest.shortDescription}</p>
-        <div class="card-footer">
-          <a href="${dest.directionsUrl || ('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest.address))}" target="_blank" rel="noopener noreferrer" class="card-directions-btn" title="Open Google Maps directions">
-            🗺️ Directions
-          </a>
-          <a href="/destination-details.html?slug=${dest.slug}" class="btn btn-sm btn-outline">
-            Explore →
-          </a>
+        <div class="card-body">
+          <h3 class="card-title">
+            <a href="/destination-details.html?slug=${encodeURIComponent(dest.slug)}">${escapeHtml(dest.name)}</a>
+          </h3>
+          <div class="card-location">
+            <span>📍</span>
+            <span>${escapeHtml(dest.address)}</span>
+          </div>
+          <p class="card-desc">${escapeHtml(dest.shortDescription)}</p>
+          <div class="card-footer">
+            <a href="${dirUrl}" target="_blank" rel="noopener noreferrer" class="card-directions-btn" title="Open Google Maps directions">
+              🗺️ Directions
+            </a>
+            <a href="/destination-details.html?slug=${encodeURIComponent(dest.slug)}" class="btn btn-sm btn-outline">
+              Explore →
+            </a>
+          </div>
         </div>
       </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
+
+  container.querySelectorAll('.fav-heart-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const key = btn.dataset.favKey;
+      const added = toggleFavorite(key);
+      btn.classList.toggle('saved', added);
+      btn.textContent = added ? '♥' : '♡';
+      showToast(added ? 'Saved to your trip wishlist!' : 'Removed from saved places.', 'info', 2500);
+    });
+  });
 }
 
 async function loadFeaturedDestinations() {
   const container = document.getElementById('featured-grid');
   if (!container) return;
 
-  // 1. Immediately render featured destinations from verified dataset (0ms!)
   const initialFeatured = FALLBACK_DESTINATIONS.filter(d => d.featured);
   renderFeaturedGrid(initialFeatured, container);
 
-  // 2. Background sync with backend
   try {
     const res = await api.get('/destinations/featured');
     const destinations = res.data || [];
@@ -116,7 +135,30 @@ async function loadFeaturedDestinations() {
       renderFeaturedGrid(destinations, container);
     }
   } catch (err) {
-    // Verified fallback is already visible and interactive
     console.debug('Background featured sync skipped, fallback active');
   }
+}
+
+function renderLatestGuides() {
+  const container = document.getElementById('home-guides-grid');
+  if (!container || !TRAVEL_GUIDES) return;
+
+  container.innerHTML = TRAVEL_GUIDES.slice(0, 3).map(g => `
+    <article class="destination-card guide-card">
+      <div class="card-media">
+        <img src="${safeUrl(g.coverImage)}" alt="${escapeHtml(g.title)}" class="card-img" loading="lazy">
+        <span class="card-category-badge">${escapeHtml(g.category)}</span>
+      </div>
+      <div class="card-body">
+        <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px; font-weight:600;">${escapeHtml(g.readTime)}</div>
+        <h3 class="card-title">
+          <a href="/guides.html?article=${encodeURIComponent(g.slug)}">${escapeHtml(g.title)}</a>
+        </h3>
+        <p class="card-desc">${escapeHtml(g.excerpt)}</p>
+        <div class="card-footer">
+          <a href="/guides.html?article=${encodeURIComponent(g.slug)}" class="btn btn-sm btn-outline">Read Guide →</a>
+        </div>
+      </div>
+    </article>
+  `).join('');
 }

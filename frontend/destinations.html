@@ -16,7 +16,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All Destinations - Visakha Tourism</title>
-  <meta name="description" content="Browse over 50 verified attractions across Visakhapatnam, Araku Valley, Bheemili, and Eastern Ghats.">
+  <meta name="description" content="Browse over 55 verified attractions across Visakhapatnam, Araku Valley, Bheemili, and Eastern Ghats. Explore via grid or interactive map and save your favorites.">
+  <link rel="canonical" href="https://visakhatourism.in/destinations.html">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <script>
     (function() {
       try {
@@ -110,9 +112,10 @@
       <ul class="nav-links">
         <li><a href="/index.html" class="nav-link">Home</a></li>
         <li><a href="/destinations.html" class="nav-link active">Destinations</a></li>
-        <li><a href="/itineraries.html" class="nav-link">Travel Plans & Budget</a></li>
-        <li><a href="/index.html#highlights" class="nav-link">Highlights</a></li>
-        <li><a href="/index.html#about" class="nav-link">About Vizag</a></li>
+        <li><a href="/itineraries.html" class="nav-link">Travel Plans</a></li>
+        <li><a href="/guides.html" class="nav-link">Travel Guides</a></li>
+        <li><a href="/about.html" class="nav-link">About</a></li>
+        <li><a href="/contact.html" class="nav-link">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -165,12 +168,24 @@
       </div>
     </div>
 
-    <!-- Results Count Bar -->
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <!-- Results Count & View Toggle Bar -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
       <span id="results-count-text" style="font-size: 0.92rem; font-weight: 600; color: var(--text-muted);">
         Loading destinations...
       </span>
+      <div class="view-toggle-group" role="group" aria-label="Switch catalog view">
+        <button type="button" id="view-grid-btn" class="view-toggle-btn active">▦ Grid View</button>
+        <button type="button" id="view-map-btn" class="view-toggle-btn">🗺️ Map View</button>
+      </div>
     </div>
+
+    <!-- Interactive Leaflet Map View (Hidden until toggled) -->
+    <div id="destinations-map-wrapper" style="display:none; margin-bottom: 28px;">
+      <div id="destinations-map" class="catalog-map-container"></div>
+    </div>
+
+    <!-- Optional Google AdSense Placement (hidden until configured) -->
+    <div class="ad-slot" data-ad-slot-name="catalogInFeed" data-ad-format="auto" style="margin-bottom:24px;"></div>
 
     <!-- Destinations Grid -->
     <div id="destinations-grid" class="destinations-grid">
@@ -191,50 +206,55 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-logo">
-            <span style="font-size:1.6rem;">🌊</span> Visakha Tourism
+            <img src="/images/logo.svg" alt="Visakha Tourism" style="width:28px; height:28px; border-radius:6px; vertical-align:middle; margin-right:6px;">
+            Visakha Tourism
           </div>
           <p class="footer-desc">
-            Your official digital guide to exploring the City of Destiny. Discover scenic beaches, mountain getaways, spiritual landmarks, and naval heritage.
+            Your independent digital guide to exploring the City of Destiny. Discover scenic beaches, mountain getaways, spiritual landmarks, and naval heritage.
           </p>
         </div>
 
         <div>
-          <h4 class="footer-title">Quick Links</h4>
+          <h4 class="footer-title">Explore</h4>
           <ul class="footer-links">
             <li><a href="/destinations.html">All Destinations</a></li>
-            <li><a href="/destinations.html?category=1">Beaches</a></li>
-            <li><a href="/destinations.html?category=2">Hills & Nature</a></li>
-            <li><a href="/destinations.html?category=4">Museums</a></li>
+            <li><a href="/destinations.html?view=map">Interactive Map</a></li>
+            <li><a href="/itineraries.html">Travel Plans & Budget</a></li>
+            <li><a href="/guides.html">Travel Guides</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-title">Management</h4>
+          <h4 class="footer-title">Information & Legal</h4>
           <ul class="footer-links">
-            <li><a href="/admin-login.html">Administrator Login</a></li>
-            <li><a href="/admin-dashboard.html">Admin Dashboard</a></li>
-            <li><a href="/admin-destinations.html">Manage Destinations</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms & Disclaimer</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-title">Contact & Help</h4>
+          <h4 class="footer-title">Contact & Admin</h4>
           <ul class="footer-links">
             <li><span style="color:#cbd5e1;">📍 Gajuwaka, Visakhapatnam, AP</span></li>
-            <li><span style="color:#cbd5e1;">✉ sivakumarallu4@gmail.com</span></li>
-            <li><span style="color:#cbd5e1;">✉ rakeshparagada2004@gmail.com</span></li>
-            <li><span style="color:#cbd5e1;">📞 +91 6281429422</span></li>
+            <li><a href="mailto:sivakumarallu4@gmail.com">✉ sivakumarallu4@gmail.com</a></li>
+            <li><a href="tel:+916281429422">📞 +91 6281429422</a></li>
+            <li><a href="/admin-login.html">Admin Portal</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 Visakha Tourism Application. Developed & Managed by Siva Kumar Allu and Rakesh Paragada</p>
+        <p>© 2026 Visakha Tourism. Developed & Managed by Siva Kumar Allu and Rakesh Paragada.</p>
       </div>
     </div>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
   <script type="module" src="/js/auth.js"></script>
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/ads.js"></script>
   <script type="module" src="/js/destinations.js"></script>
   <script type="module" src="/js/theme.js"></script>
 </body>

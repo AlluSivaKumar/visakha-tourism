@@ -57,6 +57,12 @@ public class SecurityConfig {
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .csrf(csrf -> csrf.disable())
+                .headers(headers -> headers
+                        .frameOptions(frame -> frame.sameOrigin())
+                        .contentTypeOptions(content -> {})
+                        .referrerPolicy(referrer -> referrer.policy(
+                                org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
+                )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(exceptions -> exceptions
                         .authenticationEntryPoint((request, response, authException) -> {
@@ -77,23 +83,26 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
                         // Admin-only endpoints
-                        .requestMatchers("/api/admin/**").hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/api/admin/**", "/api/auth/test-email").hasAuthority("ROLE_ADMIN")
 
                         // Authenticated user endpoints
                         .requestMatchers("/api/auth/me", "/api/auth/profile").authenticated()
 
-                        // Public Auth endpoints
+                        // Public Auth endpoints (unverified /google login removed for security)
                         .requestMatchers("/api/auth/register", "/api/auth/verify-email", "/api/auth/resend-otp",
-                                "/api/auth/login", "/api/auth/admin-login", "/api/auth/forgot-password", "/api/auth/reset-password", "/api/auth/test-email", "/api/auth/google").permitAll()
+                                "/api/auth/login", "/api/auth/admin-login", "/api/auth/logout",
+                                "/api/auth/forgot-password", "/api/auth/reset-password").permitAll()
 
                         // Public Destination, Category & Itinerary APIs
                         .requestMatchers(HttpMethod.GET, "/api/destinations/**", "/api/categories/**", "/api/itineraries/**").permitAll()
 
-                        // Static frontend resources & uploads
-                        .requestMatchers("/", "/*.html", "/css/**", "/js/**", "/images/**", "/uploads/**", "/favicon.ico").permitAll()
+                        // Static frontend resources, SEO files & uploads
+                        .requestMatchers("/", "/*.html", "/css/**", "/js/**", "/images/**", "/uploads/**",
+                                "/favicon.ico", "/favicon.png", "/favicon.svg", "/apple-touch-icon.png",
+                                "/manifest.json", "/ads.txt", "/robots.txt", "/sitemap.xml").permitAll()
 
-                        // Any other request
-                        .anyRequest().permitAll()
+                        // Fail closed for all other endpoints
+                        .anyRequest().authenticated()
                 );
 
         http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
@@ -109,21 +118,19 @@ public class SecurityConfig {
         patterns.add("https://visakhatourism.in");
         patterns.add("https://www.visakhatourism.in");
         patterns.add("https://*.visakhatourism.in");
-        patterns.add("https://*.netlify.app");
         patterns.add("http://localhost:*");
         patterns.add("http://127.0.0.1:*");
-        patterns.add("*");
 
         if (allowedOrigins != null && !allowedOrigins.trim().isEmpty()) {
             Arrays.stream(allowedOrigins.split(","))
                     .map(String::trim)
-                    .filter(s -> !s.isEmpty())
+                    .filter(s -> !s.isEmpty() && !s.equals("*"))
                     .forEach(patterns::add);
         }
 
         configuration.setAllowedOriginPatterns(patterns.stream().distinct().toList());
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "HEAD"));
-        configuration.setAllowedHeaders(Arrays.asList("*"));
+        configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Accept", "Origin", "X-Requested-With"));
         configuration.setExposedHeaders(Arrays.asList("Authorization", "Content-Disposition", "X-Total-Count"));
         configuration.setAllowCredentials(true);
         configuration.setMaxAge(3600L);

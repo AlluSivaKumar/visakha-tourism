@@ -23,13 +23,11 @@ public class WebConfig implements WebMvcConfigurer {
                         "https://visakhatourism.in",
                         "https://www.visakhatourism.in",
                         "https://*.visakhatourism.in",
-                        "https://*.netlify.app",
                         "http://localhost:*",
-                        "http://127.0.0.1:*",
-                        "*"
+                        "http://127.0.0.1:*"
                 )
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "HEAD")
-                .allowedHeaders("*")
+                .allowedHeaders("Authorization", "Content-Type", "Accept", "Origin", "X-Requested-With")
                 .exposedHeaders("Authorization", "Content-Disposition", "X-Total-Count")
                 .allowCredentials(true)
                 .maxAge(3600);

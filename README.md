@@ -1,237 +1,113 @@
-# Visakha Tourism - Full-Stack Web Application
+# Visakha Tourism (`visakhatourism.in`)
 
-A full-stack tourism web application built with **Java 21 LTS**, **Spring Boot 3.3.4**, **MySQL 8.0**, and modern **Vanilla HTML5/CSS3/JavaScript**.
-
-Focused on **Visakhapatnam (Vizag)** and neighboring Eastern Ghats travel regions (Araku Valley, Bheemunipatnam, Borra Caves, Lambasingi, Ananthagiri), the platform provides two distinct, secure interfaces:
-1. **Public Website**: Interactive destination discovery, 55+ verified places, server-side pagination with initial 20 cards and dynamic *Load More*, instant search, category filtering, Haversine-computed nearby attractions, turn-by-turn Google Maps directions, and user registration with email OTP verification.
-2. **Admin Dashboard**: Role-protected management console with real database metrics, destination CRUD, publication status toggles, and photo upload management.
+A full-stack travel guide for **Visakhapatnam (Vizag)**, Bheemunipatnam, Araku Valley, Borra Caves, and the Eastern Ghats — built with **Java 21 + Spring Boot 3.3.4 + MySQL 8.0 + Flyway** on the backend and fast, cache-first **Vanilla HTML5/CSS3/ES6 JS** on the frontend.
 
 ---
 
-## Architecture Overview
+## Key Features
 
-```
-VishakaTourismApp/
-├── backend/
-│   ├── pom.xml
-│   └── src/
-│       ├── main/
-│       │   ├── java/com/visakhatourism/
-│       │   │   ├── config/          # WebConfig (Static resources & CORS)
-│       │   │   ├── controller/      # REST API Controllers (Auth, Destinations, Categories, Admin)
-│       │   │   ├── dto/             # Request, Response, and Page DTO records
-│       │   │   ├── entity/          # JPA Entities (Destination, Category, User, Photo, Otp)
-│       │   │   ├── exception/       # Custom Exceptions & GlobalExceptionHandler
-│       │   │   ├── repository/      # Spring Data JPA Repositories
-│       │   │   ├── security/        # Spring Security, JWT Token Provider & Filter
-│       │   │   └── service/         # Business Services, Haversine math, Photo & OTP logic
-│       │   └── resources/
-│       │       ├── application.yml
-│       │       └── db/migration/    # Flyway Migrations (V1 Schema, V2 Seed Catalog)
-│       └── test/java/com/visakhatourism/
-├── frontend/
-│   ├── index.html                   # Coastal Homepage with Hero & Featured Places
-│   ├── destinations.html            # 20 Initial Cards, Load More, Search & Filters
-│   ├── destination-details.html     # Detail page with Haversine Nearby & Maps
-│   ├── login.html                   # Traveler authentication
-│   ├── register.html                # Registration triggering OTP
-│   ├── verify-otp.html              # 6-Digit OTP verification & Countdown timer
-│   ├── forgot-password.html         # OTP-based recovery request
-│   ├── reset-password.html          # Password reset with OTP
-│   ├── profile.html                 # Traveler profile & edit display name
-│   ├── admin-login.html             # Dedicated administrator entrance
-│   ├── admin-dashboard.html         # Metrics, Category breakdown, Recent records
-│   ├── admin-destinations.html      # Table CRUD, status toggle, search, pagination
-│   ├── admin-destination-form.html  # Destination add/edit + Photo manager
-│   ├── css/
-│   │   ├── styles.css               # Coastal design system (Grid, Flexbox, Toast, Lightbox)
-│   │   └── admin.css                # Admin console layout & data tables
-│   └── js/
-│       ├── api.js                   # Centralized Fetch API client with Bearer handling
-│       ├── auth.js                  # Session tokens, guards & dynamic nav updates
-│       ├── main.js                  # Homepage controller
-│       ├── destinations.js          # Catalog controller (Load More & Pagination)
-│       ├── destination-details.js   # Details controller & Gallery lightbox
-│       └── admin.js                 # Admin dashboard & management controller
-├── uploads/destinations/            # Persistent local photo storage
-├── .env.example                     # Environment template
-└── README.md
+### Public Website (`frontend/`)
+- **Instant Cache-First Experience**: Homepage, 55+ destinations catalog, destination details, and 2–5 day itineraries render immediately in 0 ms from verified local fallbacks and silently sync with the backend API when available.
+- **Interactive Leaflet Maps (No API Key Required)**: Switch between Grid View and interactive OpenStreetMap View on `destinations.html`, plus an embedded GPS mini-map on every destination page.
+- **Saved Favorites & Personal Trip Notes**: Bookmark destinations (heart button) with a dedicated **Saved** filter and jot down private per-place trip notes stored locally in the browser (`localStorage`).
+- **Smart Itinerary & Budget Planner (`itineraries.html`)**: Linear geographically sequenced 2, 3, 4, and 5-day routes with budget/mid-range/luxury tiers, custom group size (1–20 travelers), shareable link, and print/PDF stylesheet.
+- **Editorial Travel Guides (`guides.html`)**: Original local articles covering the Vistadome train, best seasons, coastal food & bamboo chicken, transport tips, safety checklist, and hidden gems.
+- **Dark / Light Mode**: Instant theme bootstrapping with persistent preference and OS-preference fallback.
+- **Monetization & AdSense Readiness**: Configurable AdSense loader (`js/ads.js`), cookie consent banner, `?adPreview=1` placement preview mode, `ads.txt`, `robots.txt`, `sitemap.xml`, and full trust/policy pages (`about.html`, `contact.html`, `privacy-policy.html`, `terms.html`).
+
+### Admin Portal (`frontend/admin-*.html` + `/api/admin/**`)
+- Role-protected (`ROLE_ADMIN`) JWT dashboard with live metrics, destination CRUD, publish status toggles, and photo uploads/URL management.
+- Public traveler signup/OTP pages have been redirected away so the public site remains frictionless while keeping admin authentication locked down.
+
+---
+
+## Project Structure
+
+```text
+visakha-tourism/
+├── backend/                  # Spring Boot 3.3.4 API (Java 21, MySQL, Flyway)
+│   └── src/main/
+│       ├── java/com/visakhatourism/
+│       └── resources/        # application.yml & db/migration/ (V1, V2)
+├── frontend/                 # Static frontend deployed on Netlify
+│   ├── index.html
+│   ├── destinations.html     # Grid + Interactive Leaflet Map + Saved Filter
+│   ├── destination-details.html
+│   ├── itineraries.html      # 2–5 Day Plans + Custom Budget Calculator + Print
+│   ├── guides.html           # Original Vizag & Araku Travel Guides
+│   ├── about.html
+│   ├── contact.html
+│   ├── privacy-policy.html   # AdSense & Cookie Disclosure
+│   ├── terms.html            # Terms & Travel Disclaimer
+│   ├── ads.txt               # Google AdSense template
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   ├── css/                  # Coastal design system + Dark mode + Print styles
+│   └── js/                   # site-config.js, ads.js, utils.js, data fallbacks
+├── Dockerfile                # Multi-stage non-root JRE 21 backend image
+├── netlify.toml              # Netlify publish config, security headers & API proxy
+├── render.yaml               # Render deployment blueprint (env var names only)
+└── .env.example              # Environment variable template (no real secrets)
 ```
 
 ---
 
-## Technology Stack
+## Google AdSense Monetization Setup
 
-- **Backend**: Java 21 LTS, Spring Boot 3.3.4, Spring Web, Spring Data JPA, Spring Security, Spring Boot Validation, Spring Boot Mail
-- **Security**: JWT (jjwt 0.12.6) Bearer tokens, BCrypt password hashing, role-based authorization (`ROLE_USER`, `ROLE_ADMIN`)
-- **Database**: MySQL 8.0, Flyway database migrations (`V1__init_schema.sql`, `V2__seed_categories_and_destinations.sql`)
-- **Frontend**: HTML5, CSS3 (CSS Grid, Flexbox, custom coastal variables), Vanilla JavaScript ES6 Modules, Fetch API
-- **Maps**: Google Maps URLs with verified coordinates (`https://www.google.com/maps/dir/?api=1&destination=LAT,LNG`)
-- **Nearby Calculations**: Geodesic distance using the **Haversine formula** in kilometers
+This website is engineered to be **Google AdSense-ready** without showing broken blank boxes before approval.
 
----
+1. **Build steady real content & traffic** (verify your domain in Google Search Console and submit `https://visakhatourism.in/sitemap.xml`).
+2. **Preview ad placements locally** by appending `?adPreview=1` to any page (for example, `https://visakhatourism.in/destinations.html?adPreview=1`).
+3. **Apply for Google AdSense** at [https://www.google.com/adsense/](https://www.google.com/adsense/) using your live custom domain `https://visakhatourism.in`.
+4. **Add your real Publisher ID** (after approval):
+   - Edit `frontend/js/site-config.js` and set `adsenseClientId: 'ca-pub-XXXXXXXXXXXXXXXX'`.
+   - Optionally create responsive display ad units and paste their slot IDs into `adsenseSlots`.
+   - Uncomment and update `frontend/ads.txt` with `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`.
+5. **Redeploy to Netlify** — ads will load automatically **only** on public pages (never on `admin-*.html`) and respecting each visitor's cookie consent choice.
 
-## Destination Catalog
-
-The database is pre-seeded via Flyway with **55 verified destinations** across Visakhapatnam, Bheemili, Araku Valley, and Ananthagiri Hills:
-1. Ramakrishna Beach (RK Beach)
-2. Kailasagiri Hilltop Park
-3. Rushikonda Beach (Blue Flag certified)
-4. Yarada Beach
-5. Sri Varaha Lakshmi Narasimha Temple (Simhachalam)
-6. INS Kursura Submarine Museum
-7. TU-142 Aircraft Museum
-8. Sea Harrier Museum
-9. Indira Gandhi Zoological Park
-10. Tenneti Park
-11. Dolphin's Nose & Lighthouse
-12. Borra Caves (Ananthagiri)
-13. Araku Valley Tribal Museum
-14. Katiki Waterfalls
-15. Chaparai Water Cascades
-16. Thotlakonda Buddhist Complex
-17. Bavikonda Buddhist Heritage Site
-18. Bojjannakonda Rock-Cut Monasteries
-19. Kondakarla Ava Freshwater Lake & Bird Sanctuary
-20. Kambalakonda Wildlife Sanctuary
-21. Bheemili Beach & Dutch Town
-22. VMRDA City Central Park
-23. Visakha Museum (Dutch Bungalow)
-24. Ross Hill Church
-25. Sri Kanaka Mahalakshmi Temple
-... and 30 additional verified coastal, hill, and heritage destinations!
+> **Important Note**: Never click your own ads, avoid placing deceptive ads near navigation/download buttons, and rotate any previously exposed API/mail/admin credentials immediately.
 
 ---
 
-## Getting Started
+## Security & Environment Configuration
 
-### 1. Prerequisites
-- **Java 21 LTS** (`java -version`)
-- **Maven 3.8+** (`mvn -version`)
-- **MySQL Server 8.0** running on `localhost:3306`
+All sensitive credentials have been removed from source code defaults. Copy `.env.example` to your local environment (or configure them in Render / your host):
 
-### 2. Database Setup
-Create the MySQL database:
-```sql
-CREATE DATABASE IF NOT EXISTS visakha_tourism CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-Flyway automatically creates all tables and seeds the 55 destinations and 7 categories on first startup.
+| Variable | Required | Purpose |
+| :--- | :---: | :--- |
+| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | Yes | MySQL 8.0 connection credentials |
+| `JWT_SECRET` | Yes (prod) | Strong random secret (≥ 32 bytes / 64 hex chars) |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Bootstrap | Initial `ROLE_ADMIN` account creation (min 12 chars password) |
+| `CORS_ALLOWED_ORIGINS` | Yes | Comma-separated origins (no `*` wildcard) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `MAIL_SENDER` | Optional | Gmail/SMTP App Password for OTP emails |
+| `OTP_LOG_FALLBACK` | Optional | Keep `false` in production so OTPs are never logged |
 
-### 3. Environment Configuration
-Copy `.env.example` to your environment or update `backend/src/main/resources/application.yml`:
-```properties
-DB_URL=jdbc:mysql://localhost:3306/visakha_tourism?useSSL=false&serverTimezone=Asia/Kolkata&allowPublicKeyRetrieval=true&characterEncoding=UTF-8
-DB_USERNAME=root
-DB_PASSWORD=YOUR_MYSQL_PASSWORD
-JWT_SECRET=d41d8cd98f00b204e9800998ecf8427e9a82f34e6b1c85d72049e3fa185bc029a174829375b48194e823758194a73b21
-```
+### Security Hardening Summary
+- Removed plaintext DB, Gmail SMTP App Password, JWT secret, and admin password defaults from `application.yml`, `MailConfig.java`, `EmailService.java`, `DataInitializer.java`, and `.env.example`.
+- Disabled the unverified `/api/auth/google` endpoint (which previously allowed issuing JWTs from any unverified email string).
+- Restricted `/api/auth/test-email` to `ROLE_ADMIN`.
+- Replaced CORS wildcard `"*"` with explicit origin allowlists and changed fallback security rule from `.anyRequest().permitAll()` to `.anyRequest().authenticated()`.
+- Added URL scheme validation & path-traversal checks in `PhotoService.java`, XSS escaping (`escapeHtml` / `safeUrl`) across frontend renderers, and Netlify HTTP security headers.
 
-### 4. Running the Application
-From the workspace root:
+> **Action required on your accounts**: Because credentials were previously committed in plain text, please **rotate** your MySQL password, Gmail App Password, JWT secret, and admin password immediately!
+
+---
+
+## Running Locally
+
+### Backend
 ```bash
+# Set DB_URL, DB_USERNAME, DB_PASSWORD, JWT_SECRET, ADMIN_PASSWORD in your environment
 mvn -f backend/pom.xml spring-boot:run
 ```
-The application will start on: **`http://localhost:8080/`**
+API & static files serve at `http://localhost:8080/`.
 
-Navigating to `http://localhost:8080/` loads the frontend directly. Both frontend assets and REST APIs are served seamlessly.
+### Frontend Only (Static Preview)
+Because all public pages include instant local fallbacks, you can preview `frontend/` with any static server (e.g. VS Code Live Server or `python -m http.server 5500 -d frontend`).
 
----
-
-## Administrator & Contact Information
-- **Administrator**: Siva Kumar Allu
-- **Email**: `sivakumarallu4@gmail.com`
-- **Phone**: `6281429422`
-- **Location**: Gajuwaka, Visakhapatnam, Andhra Pradesh 530026
-- **Portal URL**: [http://localhost:8080/admin-login.html](http://localhost:8080/admin-login.html)
-- **Default Password**: `Admin@Vizag2026`
-
----
-
-## Curated Itineraries & Budget Management
-
-The platform includes a dedicated **Smart Tour Planner & Budget Management System** at `http://localhost:8080/itineraries.html` featuring:
-1. **2-Day Plan (Coastal & Heritage Weekend)**: Linear Beach Road corridor + Bheemili Marine Highway.
-2. **3-Day Plan (Coast, Sacred Hills & Karst Caves)**: Adds Simhachalam hilltop temple + Borra Caves excursion.
-3. **4-Day Plan (Coast & Araku Valley Highland Expedition)**: Adds Vistadome train ride, Katiki waterfalls jeep trek, tribal museum, and Araku valley overnight stay.
-4. **5-Day Plan (The Grand Vizag Expedition)**: Adds Kondakarla Ava freshwater lotus catamaran ride, 4th-century Bojjannakonda Buddhist rock-cut caves, and Dolphin's Nose Lighthouse.
-
-### Key Features:
-- **Strict Geographic Sequencing**: Places are visited along linear natural corridors, saving 3–4 hours of daily travel time.
-- **Interactive Budget Estimator**: Dynamic calculator supporting 3 tiers (*Budget*, *Mid-Range*, *Luxury*) across Solo, Couple, and Family group sizes with itemized breakdowns (Hotels, Fuel/Transit, Dining, Entry Tickets).
-- **Transit Advice**: Tailored vehicle recommendations (Scooter for Beach Road, Vistadome train for valley, 4x4 Jeep for Katiki falls, private cab for ghat roads) with road conditions and safety warnings.
-
----
-
-## Email OTP Delivery & Authentication
-
-The application is configured to deliver **real 6-digit OTP emails** directly to users' inboxes using Google SMTP:
-- **Sender Address**: `sivakumarallu4@gmail.com`
-- **SMTP Host**: `smtp.gmail.com` (Port `587` with STARTTLS)
-- **Authentication**: Authenticated via 16-character Google App Password (configured in `.env` / environment variable `MAIL_PASSWORD`)
-- **Sender Name**: `Visakha Tourism`
-- **Supported Flows**:
-  - **Account Registration Verification**: Sent immediately upon signup at [http://localhost:8080/register.html](http://localhost:8080/register.html)
-  - **Password Reset**: Sent upon password reset request at [http://localhost:8080/forgot-password.html](http://localhost:8080/forgot-password.html)
-  - **OTP Resend**: Instant resend with 60-second cooldown protection
-- **Email Design**: Responsive HTML template with emerald-blue branding, 5-minute expiry warning, security advice, and official support contact information.
-- **Safety Fallback**: If network or SMTP credentials ever fail, the application catches the error, logs a secure fallback OTP in application logs, and protects the system from crashing.
-
----
-
-## Key REST API Endpoints
-
-### Public Destination APIs
-- `GET /api/destinations?page=0&size=20&search=...&categoryId=...&sort=...` — Paged destinations
-- `GET /api/destinations/{slug}` — Full destination details
-- `GET /api/destinations/featured` — Featured highlights
-- `GET /api/destinations/{id}/nearby?limit=4` — Geodesically sorted nearby attractions
-- `GET /api/destinations/{id}/photos` — Gallery photos
-- `GET /api/categories` — Destination categories
-
-### Authentication APIs
-- `POST /api/auth/register` — Initiate registration & trigger OTP
-- `POST /api/auth/verify-email` — Verify 6-digit OTP and activate account
-- `POST /api/auth/resend-otp` — Resend OTP (with 60-second cooldown)
-- `POST /api/auth/login` — Traveler login (unverified users blocked)
-- `POST /api/auth/admin-login` — Dedicated administrator login
-- `GET /api/auth/me` — Authenticated user profile
-- `PUT /api/auth/profile` — Update traveler profile
-- `POST /api/auth/forgot-password` — Password reset OTP request
-- `POST /api/auth/reset-password` — Set new password with OTP
-
-### Admin APIs (`ROLE_ADMIN` required)
-- `GET /api/admin/dashboard` — Live database-backed metrics & category distribution
-- `GET /api/admin/destinations` — Management table with filters and pagination
-- `POST /api/admin/destinations` — Create destination
-- `PUT /api/admin/destinations/{id}` — Update destination
-- `DELETE /api/admin/destinations/{id}` — Delete destination & photos
-- `PATCH /api/admin/destinations/{id}/status` — Toggle published/hidden status
-- `POST /api/admin/destinations/{id}/photos` — Upload image file (Multipart)
-- `POST /api/admin/destinations/{id}/photos/url` — Add photo by URL
-- `DELETE /api/admin/photos/{photoId}` — Remove photo
-- `PATCH /api/admin/photos/{photoId}/primary` — Set primary photo
-
----
-
-## Testing & Quality Assurance
-
-Run the test suite:
+### Production Build & Tests
 ```bash
 mvn -f backend/pom.xml test
-```
-Includes:
-- Geodesic Haversine distance accuracy tests
-- Nearby destination ranking by distance
-- Google Maps URL generation tests
-- OTP verification, expiration, and attempt rate-limiting tests
-- Role authorization tests
-
----
-
-## Production Build
-
-Package as an executable JAR:
-```bash
 mvn -f backend/pom.xml clean package -DskipTests
-java -jar backend/target/visakha-tourism-backend-1.0.0.jar
 ```
+Note: On Render, local `./uploads` storage is ephemeral across container restarts — mount a persistent disk or move uploads to object storage (Cloudinary / S3) for long-term persistence.

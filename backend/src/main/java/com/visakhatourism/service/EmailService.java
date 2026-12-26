@@ -19,14 +19,17 @@ public class EmailService {
 
     private final JavaMailSender mailSender;
 
-    @Value("${spring.mail.username:sivakumarallu4@gmail.com}")
+    @Value("${spring.mail.username:}")
     private String smtpUsername;
 
-    @Value("${spring.mail.password:ngoxdhtmsakhlcir}")
+    @Value("${spring.mail.password:}")
     private String smtpPassword;
 
-    @Value("${app.mail.sender:sivakumarallu4@gmail.com}")
+    @Value("${app.mail.sender:}")
     private String mailSenderAddress;
+
+    @Value("${app.otp.log-fallback:false}")
+    private boolean logFallbackOtp;
 
     public EmailService(@Autowired JavaMailSender mailSender) {
         this.mailSender = mailSender;
@@ -38,36 +41,37 @@ public class EmailService {
         String htmlContent = buildOtpHtmlContent(otp, purpose);
 
         if (mailSender == null || !StringUtils.hasText(smtpUsername) || !StringUtils.hasText(smtpPassword)) {
-            logger.warn("SMTP credentials missing (username: {}, password set: {}). Logging OTP to server console.",
-                    smtpUsername, StringUtils.hasText(smtpPassword));
-            logger.info("==================================================================");
-            logger.info("[FALLBACK OTP NOTIFICATION]");
-            logger.info("Recipient: {}", recipientEmail);
-            logger.info("Purpose  : {}", purpose);
-            logger.info(">>> ONE-TIME PASSWORD (OTP): {} <<< (Valid for 5 minutes)", otp);
-            logger.info("==================================================================");
+            logger.warn("SMTP credentials are not configured; cannot deliver {} OTP email to {}.", purpose, recipientEmail);
+            if (logFallbackOtp) {
+                logger.warn("[DEV ONLY FALLBACK OTP] Recipient={} Purpose={} OTP={}", recipientEmail, purpose, otp);
+            }
             return;
         }
 
         try {
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
-            helper.setFrom(mailSenderAddress, "Visakha Tourism");
+            helper.setFrom(StringUtils.hasText(mailSenderAddress) ? mailSenderAddress : smtpUsername, "Visakha Tourism");
             helper.setTo(recipientEmail);
             helper.setSubject(subject);
             helper.setText(htmlContent, true);
 
             mailSender.send(message);
-            logger.info("Successfully sent OTP email to {} from {}", recipientEmail, mailSenderAddress);
+            logger.info("Successfully sent OTP email to {}", recipientEmail);
         } catch (Exception ex) {
-            logger.error("Failed to deliver live email via SMTP to {}: {}. Logging OTP as fallback.", recipientEmail, ex.getMessage(), ex);
-            logger.info(">>> FALLBACK OTP for {}: {} <<<", recipientEmail, otp);
+            logger.error("Failed to deliver live email via SMTP to {}: {}", recipientEmail, ex.getMessage());
+            if (logFallbackOtp) {
+                logger.warn("[DEV ONLY FALLBACK OTP] Recipient={} Purpose={} OTP={}", recipientEmail, purpose, otp);
+            }
         }
     }
 
     public void sendTestEmail(String recipientEmail) {
+        if (!StringUtils.hasText(smtpUsername) || !StringUtils.hasText(smtpPassword)) {
+            throw new IllegalStateException("SMTP credentials are not configured in environment variables.");
+        }
         SimpleMailMessage message = new SimpleMailMessage();
-        message.setFrom(mailSenderAddress);
+        message.setFrom(StringUtils.hasText(mailSenderAddress) ? mailSenderAddress : smtpUsername);
         message.setTo(recipientEmail);
         message.setSubject("Visakha Tourism - SMTP Live Verification Test");
         message.setText("Congratulations! Your SMTP live email delivery service is working properly on Visakha Tourism.");

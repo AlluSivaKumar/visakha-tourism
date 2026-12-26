@@ -120,10 +120,16 @@ export function showToast(message, type = 'info', duration = 4000) {
   toast.className = `toast toast-${type}`;
 
   const icon = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
-  toast.innerHTML = `
-    <span style="font-weight: 800; font-size: 1.1rem;">${icon}</span>
-    <span style="flex: 1;">${message}</span>
-  `;
+  const iconSpan = document.createElement('span');
+  iconSpan.style.cssText = 'font-weight: 800; font-size: 1.1rem;';
+  iconSpan.textContent = icon;
+
+  const msgSpan = document.createElement('span');
+  msgSpan.style.flex = '1';
+  msgSpan.textContent = message;
+
+  toast.appendChild(iconSpan);
+  toast.appendChild(msgSpan);
 
   container.appendChild(toast);
 

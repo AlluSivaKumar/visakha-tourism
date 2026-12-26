@@ -1,0 +1,9 @@
+# Google AdSense Authorized Digital Sellers (ads.txt) for visakhatourism.in
+#
+# SETUP INSTRUCTIONS:
+# After your Google AdSense account is approved, replace the commented line below
+# by uncommenting it and substituting your 16-digit Publisher ID (keep the "pub-" prefix):
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+#
+# Do NOT publish fake publisher IDs here; Google verifies this file directly.

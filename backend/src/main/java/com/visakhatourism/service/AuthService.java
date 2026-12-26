@@ -79,36 +79,8 @@ public class AuthService {
 
     @Transactional
     public AuthResponse googleLogin(Map<String, String> payload) {
-        String email = payload.get("email");
-        if (email == null || email.isBlank()) {
-            throw new BadRequestException("Google account email is required");
-        }
-        String normalizedEmail = email.toLowerCase().trim();
-        String name = payload.getOrDefault("name", "Traveler").trim();
-        if (name.isBlank()) name = "Traveler";
-
-        Optional<User> userOpt = userRepository.findByEmail(normalizedEmail);
-        User user;
-        if (userOpt.isPresent()) {
-            user = userOpt.get();
-            if (!user.isEmailVerified()) {
-                user.setEmailVerified(true);
-                userRepository.save(user);
-            }
-        } else {
-            user = new User(
-                    name,
-                    normalizedEmail,
-                    passwordEncoder.encode(UUID.randomUUID().toString()),
-                    Role.ROLE_USER,
-                    true, // Instant Google verification
-                    true  // enabled
-            );
-            user = userRepository.save(user);
-        }
-
-        String token = tokenProvider.generateToken(user);
-        return new AuthResponse(token, user.getId(), user.getName(), user.getEmail(), user.getRole());
+        // Security hardening: never issue JWTs from an unverified client-supplied email payload.
+        throw new BadRequestException("Google Sign-In is disabled until server-side ID token verification is configured.");
     }
 
     @Transactional

@@ -5,6 +5,7 @@ import com.visakhatourism.dto.AuthDtos.*;
 import com.visakhatourism.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
@@ -92,6 +93,7 @@ public class AuthController {
     }
 
     @GetMapping("/test-email")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<ApiResponse<String>> testEmail(@RequestParam(defaultValue = "sivakumarallu4@gmail.com") String to) {
         try {
             authService.sendTestEmail(to);

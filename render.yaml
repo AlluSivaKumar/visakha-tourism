@@ -1,0 +1,35 @@
+# Render Blueprint for Visakha Tourism Spring Boot Backend
+# Set all sync: false secrets securely in the Render Dashboard.
+services:
+  - type: web
+    name: visakha-tourism-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/categories
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: sivakumarallu4@gmail.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://visakhatourism.in,https://www.visakhatourism.in
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_SENDER
+        sync: false
+      - key: OTP_LOG_FALLBACK
+        value: "false"

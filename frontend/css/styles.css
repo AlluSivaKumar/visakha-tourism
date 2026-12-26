@@ -1453,3 +1453,455 @@ img {
   background: #1e293b !important;
   color: #38bdf8 !important;
 }
+
+
+/* ==========================================================================
+   V2 Upgrade Styles: Favorites, Maps, Guides, Legal, Ads, Consent, Print
+   ========================================================================== */
+
+/* Page Banner (About, Contact, Guides, Legal) */
+.page-banner {
+  background: linear-gradient(135deg, #0c4a6e, #0f172a);
+  color: #ffffff;
+  padding: 52px 0 40px;
+}
+
+.page-banner-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.page-banner-subtitle {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  max-width: 760px;
+  line-height: 1.6;
+}
+
+.legal-page-container {
+  padding: 40px 20px 80px;
+  max-width: 980px;
+}
+
+/* Prose / Editorial Content Cards */
+.prose-card {
+  padding: 36px;
+  line-height: 1.8;
+}
+
+.prose-card h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 26px 0 10px;
+}
+
+.prose-card h2:first-child {
+  margin-top: 0;
+}
+
+.prose-card p {
+  color: var(--text-main);
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+
+.prose-card ul {
+  margin: 0 0 16px 22px;
+  color: var(--text-main);
+}
+
+.prose-card li {
+  margin-bottom: 8px;
+}
+
+.prose-card code {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+
+/* Info Stats Grid (About page) */
+.info-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.info-stat-box {
+  background: var(--bg-body);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  text-align: center;
+}
+
+.info-stat-val {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+.info-stat-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Team Grid (About page) */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.team-card {
+  background: var(--bg-body);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.team-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+  color: var(--text-main);
+}
+
+.team-role {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+/* Contact Grid */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Guides Grid */
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* Route Strategy Box (Itineraries) */
+.route-strategy-box {
+  background: var(--bg-card);
+  border: 1px dashed var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  margin-bottom: 36px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Saved Favorites Heart Button */
+.fav-heart-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(15, 23, 42, 0.58);
+  color: #ffffff;
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: var(--transition);
+  z-index: 3;
+}
+
+.fav-heart-btn:hover {
+  transform: scale(1.1);
+  background: rgba(15, 23, 42, 0.82);
+}
+
+.fav-heart-btn.saved {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.detail-fav-btn.saved {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.filter-pill-saved.active {
+  background: #ef4444 !important;
+  border-color: #ef4444 !important;
+  color: #ffffff !important;
+}
+
+/* View Toggle & Interactive Leaflet Maps */
+.view-toggle-group {
+  display: inline-flex;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 4px;
+}
+
+.view-toggle-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.view-toggle-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.catalog-map-container {
+  width: 100%;
+  height: 540px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.detail-mini-map {
+  width: 100%;
+  height: 240px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Back to Top Button */
+.back-to-top-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: var(--transition);
+  z-index: 950;
+}
+
+.back-to-top-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+/* Google AdSense Slot Containers (invisible when inactive!) */
+.ad-slot {
+  display: none;
+  margin: 24px auto;
+  text-align: center;
+  max-width: 100%;
+}
+
+.ad-slot.ad-slot-active {
+  display: block;
+  padding: 10px 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.ad-slot.ad-slot-preview {
+  border: 2px dashed var(--primary);
+  background: var(--primary-light);
+}
+
+.ad-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.ad-preview-box {
+  padding: 20px 12px;
+  color: var(--text-main);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Cookie Consent Banner */
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  padding: 16px 20px;
+  z-index: 1200;
+}
+
+.cookie-banner-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.cookie-banner-text {
+  flex: 1;
+  min-width: 240px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.cookie-banner-text strong {
+  color: var(--text-main);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.cookie-banner-text p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.cookie-banner-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Improved Dark Mode Polish for Homepage & New Surfaces */
+[data-theme="dark"] section[style*="background-color: #ffffff"],
+[data-theme="dark"] section[style*="background: #f8fafc"] {
+  background: var(--bg-body) !important;
+}
+
+[data-theme="dark"] section div[style*="background:#ffffff"] {
+  background: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .day-transit-card {
+  background: #0f2438;
+  border-color: #0369a1;
+}
+
+[data-theme="dark"] .day-food-box {
+  background: #27210f;
+  border-color: #854d0e;
+  color: #fde68a;
+}
+
+[data-theme="dark"] .stop-geo-note {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .leaflet-tile-pane {
+  filter: brightness(0.82) contrast(1.05);
+}
+
+/* Accessible Focus Rings */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Responsive Upgrades */
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  #about div[style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+  .budget-calculator-card div[style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-banner-title {
+    font-size: 1.9rem;
+  }
+  .prose-card {
+    padding: 22px;
+  }
+  .catalog-map-container {
+    height: 380px;
+  }
+}
+
+/* Print Stylesheet (for Printable Itineraries) */
+@media print {
+  .navbar,
+  .footer,
+  .cookie-banner,
+  .back-to-top-btn,
+  .ad-slot,
+  .no-print,
+  .itinerary-tabs-nav {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .day-plan-card,
+  .budget-calculator-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
+}

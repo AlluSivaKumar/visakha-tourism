@@ -16,7 +16,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Visakha Tourism - Explore the City of Destiny</title>
-  <meta name="description" content="Discover Visakhapatnam's golden beaches, misty Eastern Ghats hills, historic maritime museums, and ancient Buddhist heritage.">
+  <meta name="description" content="Discover Visakhapatnam's golden beaches, misty Eastern Ghats hills, historic maritime museums, curated 2-5 day itineraries, and ancient Buddhist heritage.">
+  <link rel="canonical" href="https://visakhatourism.in/">
     <script>
     (function() {
       try {
@@ -87,9 +88,10 @@
       <ul class="nav-links">
         <li><a href="/index.html" class="nav-link active">Home</a></li>
         <li><a href="/destinations.html" class="nav-link">Destinations</a></li>
-        <li><a href="/itineraries.html" class="nav-link">Travel Plans & Budget</a></li>
-        <li><a href="#highlights" class="nav-link">Highlights</a></li>
-        <li><a href="#about" class="nav-link">About Vizag</a></li>
+        <li><a href="/itineraries.html" class="nav-link">Travel Plans</a></li>
+        <li><a href="/guides.html" class="nav-link">Travel Guides</a></li>
+        <li><a href="/about.html" class="nav-link">About</a></li>
+        <li><a href="/contact.html" class="nav-link">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -267,6 +269,26 @@
     </div>
   </section>
 
+  <!-- Optional Google AdSense Placement (hidden until configured) -->
+  <div class="container">
+    <div class="ad-slot" data-ad-slot-name="homeLeaderboard" data-ad-format="auto"></div>
+  </div>
+
+  <!-- Editorial Travel Guides Preview -->
+  <section style="padding: 64px 0; border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Local Handbooks</span>
+        <h2 class="section-title">Vizag & Araku Travel Guides</h2>
+        <p class="section-desc">Practical articles on Vistadome train booking, local Andhra food, seasons, transport, and quiet hidden gems.</p>
+      </div>
+      <div id="home-guides-grid" class="guides-grid"></div>
+      <div style="text-align:center; margin-top: 28px;">
+        <a href="/guides.html" class="btn btn-outline btn-lg">Browse All Travel Guides →</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Tourism Highlights Section -->
   <section id="highlights" style="padding: 72px 0; background: linear-gradient(135deg, #0c4a6e, #0f172a); color: #ffffff;">
     <div class="container">
@@ -334,50 +356,54 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-logo">
-            <span style="font-size:1.6rem;">🌊</span> Visakha Tourism
+            <img src="/images/logo.svg" alt="Visakha Tourism" style="width:28px; height:28px; border-radius:6px; vertical-align:middle; margin-right:6px;">
+            Visakha Tourism
           </div>
           <p class="footer-desc">
-            Your official digital guide to exploring the City of Destiny. Discover scenic beaches, mountain getaways, spiritual landmarks, and naval heritage.
+            Your independent digital guide to exploring the City of Destiny. Discover scenic beaches, mountain getaways, spiritual landmarks, and naval heritage.
           </p>
         </div>
 
         <div>
-          <h4 class="footer-title">Quick Links</h4>
+          <h4 class="footer-title">Explore</h4>
           <ul class="footer-links">
             <li><a href="/destinations.html">All Destinations</a></li>
-            <li><a href="/destinations.html?category=1">Beaches</a></li>
-            <li><a href="/destinations.html?category=2">Hills & Nature</a></li>
-            <li><a href="/destinations.html?category=4">Museums</a></li>
+            <li><a href="/destinations.html?view=map">Interactive Map</a></li>
+            <li><a href="/itineraries.html">Travel Plans & Budget</a></li>
+            <li><a href="/guides.html">Travel Guides</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-title">Management</h4>
+          <h4 class="footer-title">Information & Legal</h4>
           <ul class="footer-links">
-            <li><a href="/admin-login.html">Administrator Login</a></li>
-            <li><a href="/admin-dashboard.html">Admin Dashboard</a></li>
-            <li><a href="/admin-destinations.html">Manage Destinations</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms & Disclaimer</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-title">Contact & Help</h4>
+          <h4 class="footer-title">Contact & Admin</h4>
           <ul class="footer-links">
             <li><span style="color:#cbd5e1;">📍 Gajuwaka, Visakhapatnam, AP</span></li>
-            <li><span style="color:#cbd5e1;">✉ sivakumarallu4@gmail.com</span></li>
-            <li><span style="color:#cbd5e1;">✉ rakeshparagada2004@gmail.com</span></li>
-            <li><span style="color:#cbd5e1;">📞 +91 6281429422</span></li>
+            <li><a href="mailto:sivakumarallu4@gmail.com">✉ sivakumarallu4@gmail.com</a></li>
+            <li><a href="tel:+916281429422">📞 +91 6281429422</a></li>
+            <li><a href="/admin-login.html">Admin Portal</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 Visakha Tourism Application. Developed & Managed by Siva Kumar Allu and Rakesh Paragada</p>
+        <p>© 2026 Visakha Tourism. Developed & Managed by Siva Kumar Allu and Rakesh Paragada.</p>
       </div>
     </div>
   </footer>
 
   <script type="module" src="/js/auth.js"></script>
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/ads.js"></script>
   <script type="module" src="/js/main.js"></script>
   <script type="module" src="/js/theme.js"></script>
 </body>

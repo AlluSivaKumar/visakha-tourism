@@ -21,7 +21,7 @@ public class DataInitializer implements CommandLineRunner {
     @Value("${app.admin.default-email:sivakumarallu4@gmail.com}")
     private String adminEmail;
 
-    @Value("${app.admin.default-password:Admin@Vizag2026}")
+    @Value("${app.admin.default-password:}")
     private String adminPassword;
 
     @Value("${app.admin.default-name:Siva Kumar Allu}")
@@ -34,7 +34,16 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        // Ensure Primary Author & Administrator: Siva Kumar Allu
+        if (adminPassword == null || adminPassword.isBlank()) {
+            logger.warn("ADMIN_PASSWORD environment variable is not set. Skipping default administrator bootstrap.");
+            return;
+        }
+        if (adminPassword.length() < 12) {
+            logger.warn("ADMIN_PASSWORD must be at least 12 characters. Skipping default administrator bootstrap.");
+            return;
+        }
+
+        // Ensure Primary Author & Administrator
         String normalizedEmail = adminEmail.toLowerCase().trim();
         if (userRepository.findByEmail(normalizedEmail).isEmpty()) {
             User admin = new User(
@@ -46,13 +55,10 @@ public class DataInitializer implements CommandLineRunner {
                     true  // enabled
             );
             userRepository.save(admin);
-            logger.info("==========================================================");
             logger.info("Primary Administrator bootstrapped: {} ({})", adminName, normalizedEmail);
-            logger.info("Role       : ROLE_ADMIN");
-            logger.info("==========================================================");
         }
 
-        // Ensure Second Author & Administrator: Rakesh Paragada
+        // Ensure Second Author & Administrator if password configured
         String rakeshEmail = "rakeshparagada2004@gmail.com";
         userRepository.findByEmail(rakeshEmail).ifPresentOrElse(
                 u -> {
@@ -61,7 +67,7 @@ public class DataInitializer implements CommandLineRunner {
                         u.setEmailVerified(true);
                         u.setEnabled(true);
                         userRepository.save(u);
-                        logger.info("Upgraded existing user to ROLE_ADMIN: Rakesh Paragada ({})", rakeshEmail);
+                        logger.info("Upgraded existing user to ROLE_ADMIN: {}", rakeshEmail);
                     }
                 },
                 () -> {
@@ -74,10 +80,7 @@ public class DataInitializer implements CommandLineRunner {
                             true  // enabled
                     );
                     userRepository.save(rakesh);
-                    logger.info("==========================================================");
-                    logger.info("Second Author & Administrator bootstrapped: Rakesh Paragada ({})", rakeshEmail);
-                    logger.info("Role       : ROLE_ADMIN");
-                    logger.info("==========================================================");
+                    logger.info("Second Administrator bootstrapped: {}", rakeshEmail);
                 }
         );
     }

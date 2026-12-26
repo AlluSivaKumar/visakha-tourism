@@ -237,7 +237,7 @@ public class ItineraryService {
         DayPlanDto d3 = new DayPlanDto();
         d3.setDayNumber(3);
         d3.setTitle("Day 3: Ascend to Araku Valley via Borra Caves & Katiki Falls");
-        d3.setGeographicZone("Eastern Ghats Highway (Vizag $\\rightarrow$ S.Kota $\\rightarrow$ Ananthagiri $\\rightarrow$ Araku: 114 km)");
+        d3.setGeographicZone("Eastern Ghats Highway (Vizag → S.Kota → Ananthagiri → Araku: 114 km)");
         d3.setRouteDescription("Journey from sea level to 1,000 meters altitude. Explore million-year-old caves and a thrilling forest waterfall jeep trek before checking into your Araku valley stay.");
         d3.setStops(Arrays.asList(
                 new ItineraryStopDto(1, "Vistadome Train Journey into Eastern Ghats", "borra-caves",
@@ -269,7 +269,7 @@ public class ItineraryService {
         // Day 4: Araku Valley Indigenous Heritage & Cascades
         DayPlanDto d4 = new DayPlanDto();
         d4.setDayNumber(4);
-        d4.setTitle("Day 4: Araku Tribal Heritage & Chaparai Cascades $\\rightarrow$ Return to Vizag");
+        d4.setTitle("Day 4: Araku Tribal Heritage & Chaparai Cascades → Return to Vizag");
         d4.setGeographicZone("Araku Valley Basin & Descent to Visakhapatnam (115 km)");
         d4.setRouteDescription("Explore indigenous culture, exotic botanical gardens, natural water cascades, then descend the scenic ghats back to Vizag.");
         d4.setStops(Arrays.asList(
@@ -339,7 +339,7 @@ public class ItineraryService {
         DayPlanDto d5 = new DayPlanDto();
         d5.setDayNumber(5);
         d5.setTitle("Day 5: Kondakarla Ava Lotus Sanctuary, Bojjannakonda & Dolphin's Nose");
-        d5.setGeographicZone("South Visakhapatnam District (Gajuwaka $\\rightarrow$ Anakapalle $\\rightarrow$ Kondakarla Ava: 45 km)");
+        d5.setGeographicZone("South Visakhapatnam District (Gajuwaka → Anakapalle → Kondakarla Ava: 45 km)");
         d5.setRouteDescription("Journey south along the coastal corridor: dawn boat ride among lotus beds at Kondakarla Ava, 4th-century Buddhist monasteries, and panoramic port views from Dolphin's Nose Lighthouse.");
         d5.setStops(Arrays.asList(
                 new ItineraryStopDto(1, "Kondakarla Ava Freshwater Lake & Bird Sanctuary", "kondakarla-ava",
