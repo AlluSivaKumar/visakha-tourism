@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function findLocalDestination(slug) {
   try {
-    const cached = localStorage.getItem('vt_cached_destinations_v4');
+    const cached = localStorage.getItem('vt_cached_destinations_v5');
     if (cached) {
       const list = JSON.parse(cached);
       const found = list.find(d => d.slug === slug);
@@ -45,6 +45,10 @@ function renderDestinationData(dest) {
   if (heroImg) {
     heroImg.src = safeUrl(dest.primaryImageUrl);
     heroImg.alt = dest.name || 'Destination image';
+  }
+  const backdrop = document.getElementById('detail-hero-backdrop');
+  if (backdrop && dest.primaryImageUrl) {
+    backdrop.style.backgroundImage = `url("${safeUrl(dest.primaryImageUrl)}")`;
   }
 
   const setText = (id, text) => {

@@ -95,6 +95,7 @@ public class SecurityConfig {
 
                         // Public Destination, Category, Itinerary & Anonymous Visit Analytics APIs
                         .requestMatchers(HttpMethod.GET, "/api/destinations/**", "/api/categories/**", "/api/itineraries/**").permitAll()
+                        .requestMatchers(HttpMethod.HEAD, "/api/destinations/**", "/api/categories/**", "/api/itineraries/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/analytics/visit").permitAll()
 
                         // Static frontend resources, SEO files & uploads

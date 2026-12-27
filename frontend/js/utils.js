@@ -87,3 +87,53 @@ export function initBackToTop() {
 document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
 });
+
+
+// ---------- Dynamic Adaptive Image Aspect-Ratio Framing ----------
+// Prevents portrait or ultra-wide real Vizag photos from getting awkwardly cropped
+// across phones, tablets, laptops, and wide PC monitors.
+export function applyAdaptiveFitToImage(img) {
+  if (!img || img.dataset.vtFitBound === 'true') return;
+  img.dataset.vtFitBound = 'true';
+
+  const evaluate = () => {
+    if (!img.naturalWidth || !img.naturalHeight) return;
+    const ratio = img.naturalWidth / img.naturalHeight;
+    const isExtreme = ratio < 1.15 || ratio > 2.05;
+    const parent = img.parentElement;
+
+    if (img.id === 'detail-hero-img') {
+      const backdrop = document.getElementById('detail-hero-backdrop');
+      if (backdrop && img.currentSrc) {
+        backdrop.style.backgroundImage = `url("${img.currentSrc}")`;
+      }
+      img.classList.toggle('img-fit-contain', isExtreme);
+      return;
+    }
+
+    if (parent && (parent.classList.contains('card-media') || parent.classList.contains('nearby-media') || parent.classList.contains('gallery-item'))) {
+      if (isExtreme) {
+        parent.classList.add('media-adaptive', 'has-ambient');
+        parent.style.setProperty('--ambient-bg', `url("${img.currentSrc || img.src}")`);
+        img.classList.add('img-fit-contain');
+      } else {
+        parent.classList.remove('has-ambient');
+        img.classList.remove('img-fit-contain');
+      }
+    }
+  };
+
+  img.addEventListener('load', evaluate);
+  if (img.complete && img.naturalWidth > 0) evaluate();
+}
+
+export function scanAdaptiveImages(root = document) {
+  const selector = '.card-img, .nearby-media img, .gallery-item img, #detail-hero-img';
+  root.querySelectorAll(selector).forEach(applyAdaptiveFitToImage);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  scanAdaptiveImages(document);
+  const mo = new MutationObserver(() => scanAdaptiveImages(document));
+  mo.observe(document.body, { childList: true, subtree: true });
+});

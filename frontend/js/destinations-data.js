@@ -480,7 +480,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 20 adults, INR 10 children",
         "travelTips":  "Evenings are cool and vibrant. Do not miss the 7:00 PM musical fountain show on weekends.",
         "thingsToDo":  "Watch the spectacular musical dancing fountain, jog on rubberized walking tracks, relax among flower gardens, visit the bonsai enclosure.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format\u0026fit=crop\u0026w=1200\u0026q=80",
+        "primaryImageUrl":  "/images/destinations/vmrda-city-central-park.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1\u0026destination=17.7289,83.3089"
@@ -1118,7 +1118,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "INR 30 adults, INR 15 children",
         "travelTips":  "Special weekend cultural events showcase classical Kuchipudi, folk Burrakatha, and puppet theatre.",
         "thingsToDo":  "Shop directly from authentic handloom weavers and toy makers, watch open-air evening cultural dances, taste Andhra rural cuisine.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format\u0026fit=crop\u0026w=1200\u0026q=80",
+        "primaryImageUrl":  "/images/destinations/shilparamam-jatara.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1\u0026destination=17.8094,83.3497"
@@ -1162,7 +1162,7 @@ export const FALLBACK_DESTINATIONS = [
         "ticketPrice":  "Free entry",
         "travelTips":  "During the annual Jathara, the entire Beach Road and Waltair area becomes a festive carnival.",
         "thingsToDo":  "Experience age-old Telugu folk devotional traditions, admire the decorated goddess idol, participate in community festivities.",
-        "primaryImageUrl":  "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format\u0026fit=crop\u0026w=1200\u0026q=80",
+        "primaryImageUrl":  "/images/destinations/polamamba-temple.jpg",
         "featured":  false,
         "published":  true,
         "directionsUrl":  "https://www.google.com/maps/dir/?api=1\u0026destination=17.7314,83.3347"
