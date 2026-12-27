@@ -1,11 +1,17 @@
 User-agent: *
 Allow: /
 
-# Keep admin console and internal API routes out of search indexes
+# Keep admin console, private auth pages, and internal API routes out of search indexes
 Disallow: /admin-login.html
 Disallow: /admin-dashboard.html
 Disallow: /admin-destinations.html
 Disallow: /admin-destination-form.html
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /profile.html
+Disallow: /forgot-password.html
+Disallow: /reset-password.html
+Disallow: /verify-otp.html
 Disallow: /api/
 
 Sitemap: https://visakhatourism.in/sitemap.xml

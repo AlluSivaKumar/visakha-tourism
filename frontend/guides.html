@@ -9,8 +9,10 @@
   <meta name="theme-color" content="#0284c7">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vizag & Araku Travel Guides - Visakha Tourism</title>
-  <meta name="description" content="Original Visakhapatnam travel guides: Vistadome train booking tips, best season to visit, local seafood and street food, transport advice, packing checklist, and hidden gems.">
+  <title>Visakhapatnam (Vizag) Travel Guides, Araku Train &amp; Transport Tips – Visakha Tourism</title>
+  <meta name="description" content="Original Visakhapatnam (Vizag / Vishakapatnam) travel guides: Vistadome train booking, best season, Vizag food, transport tips, safety checklist &amp; hidden gems.">
+  <meta name="keywords" content="Vizag travel guide, Visakhapatnam transport guide, Vizag Araku Vistadome train, best time to visit Vizag, Vizag food guide, Vishakapatnam travel tips">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://visakhatourism.in/guides.html">
   <meta property="og:site_name" content="Visakha Tourism">
   <meta property="og:title" content="Vizag & Araku Travel Guides - Visakha Tourism">
@@ -191,7 +193,35 @@
         return;
       }
 
-      document.title = `${guide.title} - Visakha Tourism`;
+      document.title = `${guide.title} | Visakha Tourism`;
+      const articleUrl = `https://visakhatourism.in/guides.html?article=${encodeURIComponent(guide.slug)}`;
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.href = articleUrl;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.content = guide.excerpt;
+      let ld = document.getElementById('vt-article-jsonld');
+      if (!ld) {
+        ld = document.createElement('script');
+        ld.id = 'vt-article-jsonld';
+        ld.type = 'application/ld+json';
+        document.head.appendChild(ld);
+      }
+      ld.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: guide.title,
+        description: guide.excerpt,
+        image: guide.coverImage,
+        datePublished: guide.publishedDate,
+        dateModified: '2026-12-27',
+        author: { '@type': 'Organization', name: 'Visakha Tourism' },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Visakha Tourism',
+          logo: { '@type': 'ImageObject', url: 'https://visakhatourism.in/images/logo.png' }
+        },
+        mainEntityOfPage: articleUrl
+      });
       reader.style.display = 'block';
       reader.innerHTML = `
         <article class="detail-card prose-card guide-article">

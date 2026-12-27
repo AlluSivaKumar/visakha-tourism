@@ -34,12 +34,78 @@ function findLocalDestination(slug) {
   return FALLBACK_DESTINATIONS.find(d => d.slug === slug);
 }
 
+function updateDestinationSeo(dest) {
+  const title = `${dest.name} – Visakhapatnam (Vizag) Guide, Timings & Directions | Visakha Tourism`;
+  const desc = `${dest.shortDescription || ''} Address: ${dest.address || 'Visakhapatnam'}. Hours: ${dest.openingHours || 'Open daily'}. Entry: ${dest.ticketPrice || 'Check counter'}.`.trim().slice(0, 160);
+  const pageUrl = `https://visakhatourism.in/destination-details.html?slug=${encodeURIComponent(dest.slug)}`;
+  const absImg = (dest.primaryImageUrl || '').startsWith('http')
+    ? dest.primaryImageUrl
+    : `https://visakhatourism.in${dest.primaryImageUrl || '/images/destinations/rushikonda-beach.jpg'}`;
+
+  document.title = title;
+
+  const setMeta = (selector, attr, val) => {
+    let el = document.querySelector(selector);
+    if (!el) return;
+    el.setAttribute(attr, val);
+  };
+  setMeta('link[rel="canonical"]', 'href', pageUrl);
+  setMeta('meta[name="description"]', 'content', desc);
+  setMeta('meta[property="og:title"]', 'content', title);
+  setMeta('meta[property="og:description"]', 'content', desc);
+  setMeta('meta[property="og:url"]', 'content', pageUrl);
+  setMeta('meta[property="og:image"]', 'content', absImg);
+  setMeta('meta[name="twitter:image"]', 'content', absImg);
+
+  const schemaId = 'vt-dest-jsonld';
+  let script = document.getElementById(schemaId);
+  if (!script) {
+    script = document.createElement('script');
+    script.id = schemaId;
+    script.type = 'application/ld+json';
+    document.head.appendChild(script);
+  }
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TouristAttraction',
+        name: dest.name,
+        description: dest.fullDescription || dest.shortDescription,
+        url: pageUrl,
+        image: absImg,
+        isAccessibleForFree: (dest.ticketPrice || '').toLowerCase().includes('free'),
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: dest.address || 'Visakhapatnam',
+          addressLocality: 'Visakhapatnam',
+          addressRegion: 'Andhra Pradesh',
+          addressCountry: 'IN'
+        },
+        ...(dest.latitude && dest.longitude ? {
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: dest.latitude,
+            longitude: dest.longitude
+          }
+        } : {})
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://visakhatourism.in/' },
+          { '@type': 'ListItem', position: 2, name: 'Destinations', item: 'https://visakhatourism.in/destinations.html' },
+          { '@type': 'ListItem', position: 3, name: dest.name, item: pageUrl }
+        ]
+      }
+    ]
+  };
+  script.textContent = JSON.stringify(graph);
+}
+
 function renderDestinationData(dest) {
   currentDestination = dest;
-  document.title = `${dest.name} - Visakha Tourism`;
-
-  const canonical = document.querySelector('link[rel="canonical"]');
-  if (canonical) canonical.href = `https://visakhatourism.in/destination-details.html?slug=${encodeURIComponent(dest.slug)}`;
+  updateDestinationSeo(dest);
 
   const heroImg = document.getElementById('detail-hero-img');
   if (heroImg) {
