@@ -1,6 +1,6 @@
-// Visakha Tourism Main Homepage Controller (Instant Render Architecture)
+// Visakha Tourism Static Homepage Controller (100% Client-Side, 0ms Render)
 
-import { api, showToast } from './api.js';
+import { showToast } from './api.js';
 import { FALLBACK_CATEGORIES } from './categories-data.js';
 import { FALLBACK_DESTINATIONS } from './destinations-data.js';
 import { TRAVEL_GUIDES } from './guides-data.js';
@@ -8,8 +8,8 @@ import { escapeHtml, safeUrl, isFavorite, toggleFavorite } from './utils.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeroSearch();
-  loadHomepageCategories();
-  loadFeaturedDestinations();
+  renderHomepageCategories();
+  renderFeaturedDestinations();
   renderLatestGuides();
 });
 
@@ -38,9 +38,11 @@ const iconMap = {
   'parks-wildlife': '🐅'
 };
 
-function renderCategoriesList(categories, container) {
-  if (!categories || categories.length === 0) return;
-  container.innerHTML = categories.map(cat => {
+function renderHomepageCategories() {
+  const container = document.getElementById('categories-container');
+  if (!container) return;
+
+  container.innerHTML = FALLBACK_CATEGORIES.map(cat => {
     const emoji = iconMap[cat.slug] || '📍';
     return `
       <a href="/destinations.html?category=${encodeURIComponent(cat.id)}" class="category-card">
@@ -51,46 +53,20 @@ function renderCategoriesList(categories, container) {
   }).join('');
 }
 
-async function loadHomepageCategories() {
-  const container = document.getElementById('categories-container');
+function renderFeaturedDestinations() {
+  const container = document.getElementById('featured-grid');
   if (!container) return;
 
-  renderCategoriesList(FALLBACK_CATEGORIES, container);
-
-  try {
-    const res = await api.get('/categories');
-    const categories = res.data || [];
-    if (categories.length > 0) {
-      renderCategoriesList(categories, container);
-    }
-  } catch (err) {
-    console.debug('Backend categories endpoint warming up, fallback active');
-  }
-}
-
-function pickBestImage(serverDest) {
-  const localMatch = FALLBACK_DESTINATIONS.find(d => d.slug === serverDest.slug || d.id === serverDest.id);
-  const url = serverDest.primaryImageUrl || '';
-  const isStaleRemote = !url || url.includes('images.unsplash.com') || url.includes('sl.bing.net') || url.includes('wikimedia.org');
-  if (localMatch && localMatch.primaryImageUrl && (localMatch.primaryImageUrl.startsWith('/images/') || isStaleRemote)) {
-    if (localMatch.primaryImageUrl.startsWith('/images/')) return localMatch.primaryImageUrl;
-  }
-  return url || (localMatch ? localMatch.primaryImageUrl : '/images/destinations/ramakrishna-beach.jpg');
-}
-
-function renderFeaturedGrid(destinations, container) {
-  if (!container || !destinations || destinations.length === 0) return;
-
-  container.innerHTML = destinations.slice(0, 6).map(dest => {
+  const featured = FALLBACK_DESTINATIONS.filter(d => d.featured).slice(0, 6);
+  container.innerHTML = featured.map(dest => {
     const fav = isFavorite(dest.slug || dest.id);
-    const imgUrl = pickBestImage(dest);
     const dirUrl = safeUrl(
       dest.directionsUrl || (`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest.address || dest.name)}`)
     );
     return `
       <div class="destination-card">
         <div class="card-media">
-          <img src="${safeUrl(imgUrl)}" alt="${escapeHtml(dest.name)}" class="card-img" loading="lazy" onerror="this.src='/images/destinations/rushikonda-beach.jpg'">
+          <img src="${safeUrl(dest.primaryImageUrl)}" alt="${escapeHtml(dest.name)}" class="card-img" loading="lazy" onerror="this.src='/images/destinations/rushikonda-beach.jpg'">
           <span class="card-category-badge">${escapeHtml(dest.categoryName || 'Attraction')}</span>
           <button type="button" class="fav-heart-btn ${fav ? 'saved' : ''}" data-fav-key="${escapeHtml(dest.slug || dest.id)}" aria-label="${fav ? 'Remove from saved places' : 'Save destination'}" title="${fav ? 'Saved' : 'Save for later'}">
             ${fav ? '♥' : '♡'}
@@ -127,27 +103,9 @@ function renderFeaturedGrid(destinations, container) {
       const added = toggleFavorite(key);
       btn.classList.toggle('saved', added);
       btn.textContent = added ? '♥' : '♡';
-      showToast(added ? 'Saved to your trip wishlist!' : 'Removed from saved places.', 'info', 2500);
+      showToast(added ? 'Saved to your wishlist!' : 'Removed from saved places.', 'info', 2500);
     });
   });
-}
-
-async function loadFeaturedDestinations() {
-  const container = document.getElementById('featured-grid');
-  if (!container) return;
-
-  const initialFeatured = FALLBACK_DESTINATIONS.filter(d => d.featured);
-  renderFeaturedGrid(initialFeatured, container);
-
-  try {
-    const res = await api.get('/destinations/featured');
-    const destinations = res.data || [];
-    if (destinations.length > 0) {
-      renderFeaturedGrid(destinations, container);
-    }
-  } catch (err) {
-    console.debug('Background featured sync skipped, fallback active');
-  }
 }
 
 function renderLatestGuides() {

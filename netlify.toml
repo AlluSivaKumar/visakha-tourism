@@ -1,9 +1,9 @@
-# Netlify Configuration for Visakha Tourism Frontend
+# Netlify Static Site Configuration for Visakha Tourism (visakhatourism.in)
 
 [build]
   publish = "frontend"
 
-# Security Headers for Public Frontend
+# Security Headers
 [[headers]]
   for = "/*"
   [headers.values]
@@ -23,38 +23,48 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-# Never cache ads.txt or sitemap.xml for long
 [[headers]]
   for = "/ads.txt"
   [headers.values]
     Cache-Control = "public, max-age=3600"
 
-# Clean convenience redirects (User login & Admin login are separate)
+# Redirect removed pages cleanly to the static site
 [[redirects]]
   from = "/login"
-  to = "/login.html"
-  status = 200
+  to = "/"
+  status = 301
 
 [[redirects]]
   from = "/register"
-  to = "/register.html"
-  status = 200
-
-[[redirects]]
-  from = "/rentals"
-  to = "/rentals.html"
-  status = 200
+  to = "/"
+  status = 301
 
 [[redirects]]
   from = "/profile"
-  to = "/profile.html"
-  status = 200
+  to = "/"
+  status = 301
 
 [[redirects]]
-  from = "/admin"
-  to = "/admin-login.html"
-  status = 302
+  from = "/rentals"
+  to = "/#estimated-prices"
+  status = 301
 
+[[redirects]]
+  from = "/rentals.html"
+  to = "/#estimated-prices"
+  status = 301
+
+[[redirects]]
+  from = "/itineraries"
+  to = "/destinations.html"
+  status = 301
+
+[[redirects]]
+  from = "/itineraries.html"
+  to = "/destinations.html"
+  status = 301
+
+# Clean friendly routes
 [[redirects]]
   from = "/about"
   to = "/about.html"
@@ -85,14 +95,6 @@
   to = "/guides.html"
   status = 200
 
-# Reverse Proxy for Spring Boot Backend API
-[[redirects]]
-  from = "/api/*"
-  to = "https://visakha-tourism-backend.onrender.com/api/:splat"
-  status = 200
-  force = true
-
-# Fallback for root path
 [[redirects]]
   from = "/"
   to = "/index.html"

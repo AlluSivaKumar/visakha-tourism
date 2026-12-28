@@ -1,12 +1,11 @@
-// Visakha Tourism Destination Catalog Controller
-// Features: Instant cache-first grid, Saved Favorites filter, Interactive Leaflet Map view, XSS-safe rendering.
+// Visakha Tourism Static Destination Catalog Controller (100% Client-Side)
 
-import { api, showToast } from './api.js';
+import { showToast } from './api.js';
 import { FALLBACK_CATEGORIES } from './categories-data.js';
 import { FALLBACK_DESTINATIONS } from './destinations-data.js';
 import { escapeHtml, safeUrl, getFavorites, isFavorite, toggleFavorite } from './utils.js';
 
-let allDestinations = loadInitialDestinations();
+const allDestinations = [...FALLBACK_DESTINATIONS];
 let currentFilteredList = [];
 let currentPage = 0;
 const pageSize = 18;
@@ -14,34 +13,19 @@ let currentCategory = null;
 let currentSearch = '';
 let currentSort = 'name';
 let onlySaved = false;
-let currentView = 'grid'; // 'grid' | 'map'
+let currentView = 'grid';
 const loadedIds = new Set();
 
 let leafletMap = null;
 let mapMarkersLayer = null;
 
-function loadInitialDestinations() {
-  try {
-    const cached = localStorage.getItem('vt_cached_destinations_v5');
-    if (cached) {
-      const parsed = JSON.parse(cached);
-      if (Array.isArray(parsed) && parsed.length >= FALLBACK_DESTINATIONS.length) {
-        return parsed;
-      }
-    }
-  } catch (e) {}
-  return [...FALLBACK_DESTINATIONS];
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   readUrlParams();
-  loadCategoriesFilter();
+  renderCategoryPills(FALLBACK_CATEGORIES);
   initSearchAndFilterListeners();
   initViewToggle();
   initLoadMoreListener();
-
   applyFiltersAndRender(false);
-  syncWithBackend();
 
   window.addEventListener('vt:favorites-changed', () => {
     updateSavedPillCount();
@@ -71,13 +55,11 @@ function readUrlParams() {
 
 function updateSavedPillCount() {
   const savedBtn = document.getElementById('saved-filter-pill');
-  if (savedBtn) {
-    const count = getFavorites().length;
-    savedBtn.textContent = `♥ Saved (${count})`;
-  }
+  if (savedBtn) savedBtn.textContent = `♥ Saved (${getFavorites().length})`;
 }
 
-function renderCategoryPills(categories, container) {
+function renderCategoryPills(categories) {
+  const container = document.getElementById('category-filter-pills');
   if (!container || !categories) return;
   container.innerHTML = '';
 
@@ -131,21 +113,6 @@ function syncPillActiveStates() {
       btn.classList.toggle('active', !onlySaved && String(currentCategory) === btn.dataset.catId);
     }
   });
-}
-
-async function loadCategoriesFilter() {
-  const container = document.getElementById('category-filter-pills');
-  if (!container) return;
-
-  renderCategoryPills(FALLBACK_CATEGORIES, container);
-
-  try {
-    const res = await api.get('/categories');
-    const categories = res.data || [];
-    if (categories.length > 0) {
-      renderCategoryPills(categories, container);
-    }
-  } catch (err) {}
 }
 
 function selectCategory(catId) {
@@ -212,19 +179,14 @@ function initViewToggle() {
   gridBtn.addEventListener('click', () => setView('grid'));
   mapBtn.addEventListener('click', () => setView('map'));
 
-  if (currentView === 'map') {
-    setView('map');
-  }
+  if (currentView === 'map') setView('map');
 }
 
 function initLoadMoreListener() {
-  const loadMoreBtn = document.getElementById('load-more-btn');
-  if (loadMoreBtn) {
-    loadMoreBtn.addEventListener('click', () => {
-      currentPage++;
-      applyFiltersAndRender(true);
-    });
-  }
+  document.getElementById('load-more-btn')?.addEventListener('click', () => {
+    currentPage++;
+    applyFiltersAndRender(true);
+  });
 }
 
 function updateUrl() {
@@ -265,7 +227,7 @@ function getFilteredList() {
   } else if (currentSort === 'name_desc') {
     list.sort((a, b) => (b.name || '').localeCompare(a.name || ''));
   } else if (currentSort === 'updated_desc') {
-    list.sort((a, b) => String(b.updatedAt || b.id || '').localeCompare(String(a.updatedAt || a.id || '')));
+    list.sort((a, b) => (b.id || 0) - (a.id || 0));
   }
 
   return list;
@@ -284,9 +246,7 @@ function applyFiltersAndRender(isAppend = false) {
   }
 
   if (currentView === 'map') {
-    if (countIndicator) {
-      countIndicator.textContent = `Showing ${currentFilteredList.length} destinations on map`;
-    }
+    if (countIndicator) countIndicator.textContent = `Showing ${currentFilteredList.length} destinations on map`;
     renderInteractiveMap();
     return;
   }
@@ -294,7 +254,7 @@ function applyFiltersAndRender(isAppend = false) {
   if (currentFilteredList.length === 0) {
     if (grid) {
       const emptyMsg = onlySaved
-        ? 'You have not saved any destinations yet. Tap the heart icon on any place to build your Vizag shortlist!'
+        ? 'You have not saved any destinations yet. Tap the heart icon on any place to save it here!'
         : `We couldn't find any destinations matching "${escapeHtml(currentSearch || 'your filter')}".`;
       grid.innerHTML = `
         <div class="state-message" style="grid-column: 1/-1;">
@@ -313,7 +273,6 @@ function applyFiltersAndRender(isAppend = false) {
         selectCategory(null);
       });
     }
-
     if (countIndicator) countIndicator.textContent = 'Showing 0 destinations';
     if (loadMoreContainer) loadMoreContainer.style.display = 'none';
     return;
@@ -321,9 +280,7 @@ function applyFiltersAndRender(isAppend = false) {
 
   const start = currentPage * pageSize;
   const end = start + pageSize;
-  const slice = currentFilteredList.slice(start, end);
-
-  slice.forEach(dest => {
+  currentFilteredList.slice(start, end).forEach(dest => {
     if (!loadedIds.has(dest.id)) {
       loadedIds.add(dest.id);
       grid?.appendChild(createDestinationCard(dest));
@@ -336,10 +293,8 @@ function applyFiltersAndRender(isAppend = false) {
 
   if (loadMoreContainer && loadMoreBtn) {
     const remaining = currentFilteredList.length - loadedIds.size;
-    if (remaining <= 0) {
-      loadMoreContainer.style.display = 'none';
-    } else {
-      loadMoreContainer.style.display = 'block';
+    loadMoreContainer.style.display = remaining <= 0 ? 'none' : 'block';
+    if (remaining > 0) {
       loadMoreBtn.disabled = false;
       loadMoreBtn.textContent = `Load More Destinations (${remaining} remaining)`;
     }
@@ -391,7 +346,7 @@ function createDestinationCard(dest) {
     const added = toggleFavorite(favKey);
     favBtn.classList.toggle('saved', added);
     favBtn.textContent = added ? '♥' : '♡';
-    showToast(added ? 'Saved to your trip wishlist!' : 'Removed from saved places.', 'info', 2500);
+    showToast(added ? 'Saved to your wishlist!' : 'Removed from saved places.', 'info', 2500);
   });
 
   return card;
@@ -402,7 +357,7 @@ function renderInteractiveMap() {
   if (!mapEl) return;
 
   if (typeof window.L === 'undefined') {
-    mapEl.innerHTML = `<div class="state-message" style="padding:48px 20px;"><p class="state-desc">Interactive map library could not load. Please check your internet connection or switch back to Grid view.</p></div>`;
+    mapEl.innerHTML = `<div class="state-message" style="padding:48px 20px;"><p class="state-desc">Interactive map library could not load. Please switch back to Grid view.</p></div>`;
     return;
   }
 
@@ -441,44 +396,6 @@ function renderInteractiveMap() {
 
   setTimeout(() => {
     leafletMap.invalidateSize();
-    if (bounds.length > 0) {
-      leafletMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
-    }
+    if (bounds.length > 0) leafletMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
   }, 120);
-}
-
-async function syncWithBackend() {
-  try {
-    const res = await api.get('/destinations?page=0&size=100');
-    const items = res?.data?.content || [];
-
-    if (items.length > 0) {
-      const map = new Map(allDestinations.map(d => [d.id, d]));
-      let hasChanges = false;
-
-      items.forEach(item => {
-        const existing = map.get(item.id);
-        const fallback = FALLBACK_DESTINATIONS.find(d => d.slug === item.slug || d.id === item.id);
-        const mergedImg = (fallback && fallback.primaryImageUrl && fallback.primaryImageUrl.startsWith('/images/'))
-          ? fallback.primaryImageUrl
-          : ((item.primaryImageUrl && !item.primaryImageUrl.includes('sl.bing.net') && !item.primaryImageUrl.includes('wikimedia.org'))
-              ? item.primaryImageUrl
-              : (fallback?.primaryImageUrl || existing?.primaryImageUrl));
-        if (!existing || existing.name !== item.name || existing.updatedAt !== item.updatedAt || existing.primaryImageUrl !== mergedImg) {
-          hasChanges = true;
-          map.set(item.id, { ...existing, ...item, primaryImageUrl: mergedImg });
-        }
-      });
-
-      if (hasChanges) {
-        allDestinations = Array.from(map.values());
-        try {
-          localStorage.setItem('vt_cached_destinations_v5', JSON.stringify(allDestinations));
-        } catch (e) {}
-        applyFiltersAndRender(false);
-      }
-    }
-  } catch (err) {
-    console.debug('Background sync postponed, local cache fully operational.');
-  }
 }

@@ -13,7 +13,7 @@ export const TRAVEL_GUIDES = [
     coverImage: 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1000&q=80',
     relatedLinks: [
       { label: 'Borra Caves Details', href: '/destination-details.html?slug=borra-caves' },
-      { label: '4-Day Araku Itinerary', href: '/itineraries.html?days=4' }
+      { label: 'All Destinations', href: '/destinations.html' }
     ],
     sections: [
       {
@@ -50,7 +50,7 @@ export const TRAVEL_GUIDES = [
     coverImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
     relatedLinks: [
       { label: 'Browse All Destinations', href: '/destinations.html' },
-      { label: '3-Day Classic Plan', href: '/itineraries.html?days=3' }
+      { label: 'Estimated Local Prices', href: '/#estimated-prices' }
     ],
     sections: [
       {
@@ -86,7 +86,7 @@ export const TRAVEL_GUIDES = [
     coverImage: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1000&q=80',
     relatedLinks: [
       { label: 'RK Beach Guide', href: '/destination-details.html?slug=ramakrishna-beach' },
-      { label: '2-Day Weekend Itinerary', href: '/itineraries.html?days=2' }
+      { label: 'Browse Beaches', href: '/destinations.html?category=1' }
     ],
     sections: [
       {
@@ -119,8 +119,8 @@ export const TRAVEL_GUIDES = [
     excerpt: 'Practical advice on choosing the right transport for Beach Road, Bheemili Highway, Simhachalam, and the winding Araku ghat roads.',
     coverImage: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80',
     relatedLinks: [
-      { label: 'Interactive Budget Planner', href: '/itineraries.html' },
-      { label: 'Explore on Map', href: '/destinations.html' }
+      { label: 'Estimated Local Prices', href: '/#estimated-prices' },
+      { label: 'Explore on Map', href: '/destinations.html?view=map' }
     ],
     sections: [
       {

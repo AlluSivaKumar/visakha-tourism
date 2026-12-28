@@ -12,6 +12,8 @@ Disallow: /profile.html
 Disallow: /forgot-password.html
 Disallow: /reset-password.html
 Disallow: /verify-otp.html
+Disallow: /rentals.html
+Disallow: /itineraries.html
 Disallow: /api/
 
 Sitemap: https://visakhatourism.in/sitemap.xml

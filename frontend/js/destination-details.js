@@ -1,11 +1,11 @@
-// Visakha Tourism Destination Details Page Controller
-// Features: Instant cache-first render, Save Favorite button, Embedded Leaflet Map, Personal Trip Notes, XSS-safe rendering.
+// Visakha Tourism Static Destination Details Controller (100% Client-Side)
+// Features: Place guide, adaptive uncropped photo, Leaflet mini-map, Haversine nearby places,
+//           Save Favorite button, Personal Trip Notes, and dynamic SEO schema. No booking/backend calls.
 
-import { api, showToast } from './api.js';
+import { showToast } from './api.js';
 import { FALLBACK_DESTINATIONS } from './destinations-data.js';
 import { escapeHtml, safeUrl, isFavorite, toggleFavorite } from './utils.js';
 
-let currentDestination = null;
 let detailMap = null;
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -13,41 +13,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const slug = params.get('slug');
 
   if (!slug) {
-    showErrorState('No destination specified', 'Please select a destination from the catalog.');
+    showErrorState('No destination specified', 'Please select a destination from our catalog.');
     return;
   }
 
-  loadDestinationDetails(slug);
+  const dest = FALLBACK_DESTINATIONS.find(d => d.slug === slug);
+  if (!dest) {
+    showErrorState('Destination Not Found', 'The requested place could not be found in our Visakhapatnam guide.');
+    return;
+  }
+
+  renderDestinationData(dest);
   initShareButton();
   initLightbox();
 });
 
-function findLocalDestination(slug) {
-  try {
-    const cached = localStorage.getItem('vt_cached_destinations_v5');
-    if (cached) {
-      const list = JSON.parse(cached);
-      const found = list.find(d => d.slug === slug);
-      if (found) return found;
-    }
-  } catch (e) {}
-  return FALLBACK_DESTINATIONS.find(d => d.slug === slug);
-}
-
 function updateDestinationSeo(dest) {
   const title = `${dest.name} – Visakhapatnam (Vizag) Guide, Timings & Directions | Visakha Tourism`;
-  const desc = `${dest.shortDescription || ''} Address: ${dest.address || 'Visakhapatnam'}. Hours: ${dest.openingHours || 'Open daily'}. Entry: ${dest.ticketPrice || 'Check counter'}.`.trim().slice(0, 160);
+  const desc = `${dest.shortDescription || ''} Address: ${dest.address || 'Visakhapatnam'}. Hours: ${dest.openingHours || 'Open daily'}. Entry: ${dest.ticketPrice || 'Free / Nominal'}.`.trim().slice(0, 160);
   const pageUrl = `https://visakhatourism.in/destination-details.html?slug=${encodeURIComponent(dest.slug)}`;
   const absImg = (dest.primaryImageUrl || '').startsWith('http')
     ? dest.primaryImageUrl
     : `https://visakhatourism.in${dest.primaryImageUrl || '/images/destinations/rushikonda-beach.jpg'}`;
 
   document.title = title;
-
   const setMeta = (selector, attr, val) => {
-    let el = document.querySelector(selector);
-    if (!el) return;
-    el.setAttribute(attr, val);
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute(attr, val);
   };
   setMeta('link[rel="canonical"]', 'href', pageUrl);
   setMeta('meta[name="description"]', 'content', desc);
@@ -57,15 +49,14 @@ function updateDestinationSeo(dest) {
   setMeta('meta[property="og:image"]', 'content', absImg);
   setMeta('meta[name="twitter:image"]', 'content', absImg);
 
-  const schemaId = 'vt-dest-jsonld';
-  let script = document.getElementById(schemaId);
+  let script = document.getElementById('vt-dest-jsonld');
   if (!script) {
     script = document.createElement('script');
-    script.id = schemaId;
+    script.id = 'vt-dest-jsonld';
     script.type = 'application/ld+json';
     document.head.appendChild(script);
   }
-  const graph = {
+  script.textContent = JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       {
@@ -83,11 +74,7 @@ function updateDestinationSeo(dest) {
           addressCountry: 'IN'
         },
         ...(dest.latitude && dest.longitude ? {
-          geo: {
-            '@type': 'GeoCoordinates',
-            latitude: dest.latitude,
-            longitude: dest.longitude
-          }
+          geo: { '@type': 'GeoCoordinates', latitude: dest.latitude, longitude: dest.longitude }
         } : {})
       },
       {
@@ -99,12 +86,10 @@ function updateDestinationSeo(dest) {
         ]
       }
     ]
-  };
-  script.textContent = JSON.stringify(graph);
+  });
 }
 
 function renderDestinationData(dest) {
-  currentDestination = dest;
   updateDestinationSeo(dest);
 
   const heroImg = document.getElementById('detail-hero-img');
@@ -123,7 +108,7 @@ function renderDestinationData(dest) {
   };
 
   setText('detail-title', dest.name);
-  setText('detail-category-badge', dest.categoryName || dest.category?.name || 'Attraction');
+  setText('detail-category-badge', dest.categoryName || 'Attraction');
   setText('detail-address', dest.address);
   setText('detail-description', dest.fullDescription || dest.shortDescription);
   setText('fact-hours', dest.openingHours || 'Open daily');
@@ -133,14 +118,10 @@ function renderDestinationData(dest) {
 
   const dirUrl = safeUrl(dest.directionsUrl || (`https://www.google.com/maps/dir/?api=1&destination=${dest.latitude},${dest.longitude}`));
   const directionsBtn = document.getElementById('detail-directions-btn');
-  if (directionsBtn) {
-    directionsBtn.href = dirUrl;
-    directionsBtn.title = `Get directions to ${dest.name} on Google Maps`;
-  }
+  if (directionsBtn) directionsBtn.href = dirUrl;
   const sideBtn = document.getElementById('sidebar-directions-btn');
   if (sideBtn) sideBtn.href = dirUrl;
 
-  // Favorite button wiring
   const favBtn = document.getElementById('detail-fav-btn');
   if (favBtn) {
     const key = dest.slug || dest.id;
@@ -153,11 +134,10 @@ function renderDestinationData(dest) {
     favBtn.onclick = () => {
       const added = toggleFavorite(key);
       syncFavBtn();
-      showToast(added ? 'Saved to your trip wishlist!' : 'Removed from saved places.', 'info', 2500);
+      showToast(added ? 'Saved to your wishlist!' : 'Removed from saved places.', 'info', 2500);
     };
   }
 
-  // Things to Do
   const thingsCard = document.getElementById('things-to-do-card');
   const thingsText = document.getElementById('detail-things-to-do');
   if (thingsCard && thingsText) {
@@ -165,7 +145,6 @@ function renderDestinationData(dest) {
     if (dest.thingsToDo) thingsText.textContent = dest.thingsToDo;
   }
 
-  // Travel Tips
   const tipsCard = document.getElementById('travel-tips-card');
   const tipsText = document.getElementById('detail-travel-tips');
   if (tipsCard && tipsText) {
@@ -173,37 +152,10 @@ function renderDestinationData(dest) {
     if (dest.travelTips) tipsText.textContent = dest.travelTips;
   }
 
-  renderGallery(dest.photos, dest.primaryImageUrl, dest.name);
-  renderTourPackages(dest);
+  renderGallery(dest.primaryImageUrl, dest.name);
   renderDetailMiniMap(dest);
   initPersonalTripNotes(dest.slug || dest.id);
-  loadNearbyAttractions(dest.id, dest.latitude, dest.longitude);
-}
-
-async function loadDestinationDetails(slug) {
-  const localDest = findLocalDestination(slug);
-  if (localDest) {
-    renderDestinationData(localDest);
-  }
-
-  try {
-    const res = await api.get(`/destinations/${encodeURIComponent(slug)}`);
-    const serverDest = res.data;
-    if (serverDest) {
-      if (localDest && localDest.primaryImageUrl && localDest.primaryImageUrl.startsWith('/images/')) {
-        serverDest.primaryImageUrl = localDest.primaryImageUrl;
-      } else if (serverDest.primaryImageUrl && (serverDest.primaryImageUrl.includes('sl.bing.net') || serverDest.primaryImageUrl.includes('wikimedia.org'))) {
-        serverDest.primaryImageUrl = localDest?.primaryImageUrl || '/images/destinations/rushikonda-beach.jpg';
-      }
-      renderDestinationData(serverDest);
-    } else if (!localDest) {
-      showErrorState('Destination Not Found', 'The requested travel destination could not be found.');
-    }
-  } catch (err) {
-    if (!localDest) {
-      showErrorState('Failed to Load Destination', 'We could not connect to the server. Please try again later.');
-    }
-  }
+  renderNearbyAttractions(dest.id, dest.latitude, dest.longitude);
 }
 
 function renderDetailMiniMap(dest) {
@@ -253,131 +205,34 @@ function initPersonalTripNotes(slugKey) {
         statusEl.textContent = 'Saved privately on this device.';
         setTimeout(() => { statusEl.textContent = ''; }, 2500);
       }
-      showToast('Personal trip note saved!', 'success', 2000);
+      showToast('Personal note saved!', 'success', 2000);
     } catch (e) {
       showToast('Could not save note in browser storage.', 'error');
     }
   };
 }
 
-function renderTourPackages(dest) {
-  const container = document.getElementById('packages-list');
-  if (!container) return;
-
-  const adminWhatsApp = '916281429422';
-  const adminEmails = 'sivakumarallu4@gmail.com,rakeshparagada2004@gmail.com';
-
-  const packages = [
-    {
-      badge: 'Popular Day Tour',
-      badgeClass: 'package-badge-popular',
-      title: 'Vizag City Heritage & Coastal Day Tour',
-      duration: '1 Full Day (8:00 AM – 7:30 PM)',
-      price: '₹1,499',
-      priceSub: 'est. per person (Private AC Cab)',
-      highlights: [
-        'Explore Ramakrishna Beach, Submarine Museum & Aircraft Museum',
-        'Panoramic views from Kailasagiri Hill via passenger ropeway',
-        'Visit ancient Buddhist monastery Thotlakonda & Rushikonda Beach',
-        'All entry passes, AC private transport & coastal lunch included'
-      ],
-      whatsappMsg: `Hello Visakha Tourism, I want to inquire about the "Vizag City Heritage & Coastal Day Tour" including ${dest.name}.`
-    },
-    {
-      badge: 'Hill Station & Nature',
-      badgeClass: 'package-badge-adventure',
-      title: 'Araku Valley & Borra Caves Mountain Expedition',
-      duration: '2 Days / 1 Night Hill Resort Stay',
-      price: '₹3,999',
-      priceSub: 'est. per person (Train + Stay)',
-      highlights: [
-        'Scenic Vistadome glass-ceiling train through 58 mountain tunnels',
-        'Explore million-year-old Borra Caves and Katiki forest waterfalls',
-        'Coffee plantation walk, Padmapuram Botanical Gardens & Tribal Museum',
-        'Hilltop resort stay with authentic Andhra meals'
-      ],
-      whatsappMsg: `Hello Visakha Tourism, I am interested in the 2-Day "Araku Valley & Borra Caves Expedition" related to ${dest.name}.`
-    },
-    {
-      badge: 'Winter Special',
-      badgeClass: 'package-badge-special',
-      title: 'Eastern Ghats Mist & Lambasingi Winter Circuit',
-      duration: '3 Days / 2 Nights Scenic Adventure',
-      price: '₹6,499',
-      priceSub: 'est. per person (Valley Cottages + Trek)',
-      highlights: [
-        'Experience Lambasingi mist orchards ("Kashmir of Andhra Pradesh")',
-        'Vanjangi cloud-ocean sunrise trek with experienced guide',
-        'Visit sacred Sri Varaha Lakshmi Narasimha Temple at Simhachalam',
-        'Private SUV transfers and valley cottage stay'
-      ],
-      whatsappMsg: `Hello Visakha Tourism, I want to inquire about the 3-Day "Eastern Ghats Mist & Lambasingi Tour" including ${dest.name}.`
-    }
-  ];
-
-  container.innerHTML = packages.map(pkg => `
-    <div class="package-card">
-      <div class="package-header">
-        <div>
-          <span class="package-badge ${pkg.badgeClass}">${escapeHtml(pkg.badge)}</span>
-          <h3 class="package-title">${escapeHtml(pkg.title)}</h3>
-          <div class="package-duration">⏱ ${escapeHtml(pkg.duration)}</div>
-        </div>
-        <div class="package-price">
-          <div class="package-price-val">${escapeHtml(pkg.price)}</div>
-          <div class="package-price-sub">${escapeHtml(pkg.priceSub)}</div>
-        </div>
-      </div>
-
-      <ul class="package-highlights">
-        ${pkg.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}
-      </ul>
-
-      <div class="package-actions" style="flex-wrap:wrap;">
-        <a href="https://wa.me/${adminWhatsApp}?text=${encodeURIComponent(pkg.whatsappMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" style="background:#16a34a; border-color:#16a34a;">
-          💬 Inquire via WhatsApp
-        </a>
-        <a href="mailto:${adminEmails}?subject=${encodeURIComponent('Tour Package Inquiry: ' + pkg.title)}&body=${encodeURIComponent(pkg.whatsappMsg)}" class="btn btn-sm btn-outline">
-          ✉ Email
-        </a>
-        <a href="tel:+916281429422" class="btn btn-sm btn-outline">
-          📞 +91 6281429422
-        </a>
-      </div>
-    </div>
-  `).join('');
-}
-
-function renderGallery(photos, primaryUrl, destName) {
+function renderGallery(primaryUrl, destName) {
   const galleryContainer = document.getElementById('detail-gallery-grid');
   const galleryCard = document.getElementById('gallery-card');
-  if (!galleryContainer) return;
-
-  const allPhotos = [...(photos || [])];
-  if (allPhotos.length === 0 && primaryUrl) {
-    allPhotos.push({ imageUrl: primaryUrl, caption: destName });
-  }
-
-  if (allPhotos.length === 0) {
+  if (!galleryContainer || !primaryUrl) {
     if (galleryCard) galleryCard.style.display = 'none';
     return;
   }
 
   if (galleryCard) galleryCard.style.display = 'block';
-  galleryContainer.innerHTML = allPhotos.map(photo => `
-    <div class="gallery-item" data-img-url="${safeUrl(photo.imageUrl)}">
-      <img src="${safeUrl(photo.imageUrl)}" alt="${escapeHtml(photo.altText || destName)}" loading="lazy" onerror="this.src='${safeUrl(primaryUrl)}'">
+  galleryContainer.innerHTML = `
+    <div class="gallery-item" data-img-url="${safeUrl(primaryUrl)}">
+      <img src="${safeUrl(primaryUrl)}" alt="${escapeHtml(destName)}" loading="lazy" onerror="this.src='/images/destinations/rushikonda-beach.jpg'">
     </div>
-  `).join('');
+  `;
 
   galleryContainer.querySelectorAll('.gallery-item').forEach(item => {
-    item.addEventListener('click', () => {
-      window.openLightbox(item.dataset.imgUrl);
-    });
+    item.addEventListener('click', () => window.openLightbox(item.dataset.imgUrl));
   });
 }
 
-function loadNearbyAttractions(destinationId, currentLat, currentLng) {
+function renderNearbyAttractions(destinationId, currentLat, currentLng) {
   const container = document.getElementById('nearby-grid');
   if (!container) return;
 
@@ -390,26 +245,11 @@ function loadNearbyAttractions(destinationId, currentLat, currentLng) {
     others.sort((a, b) => a._dist - b._dist);
   }
 
-  renderNearbyItems(others.slice(0, 4), container);
-
-  api.get(`/destinations/${encodeURIComponent(destinationId)}/nearby?limit=4`).then(res => {
-    if (res.data && res.data.length > 0) {
-      renderNearbyItems(res.data, container);
-    }
-  }).catch(() => {});
-}
-
-function renderNearbyItems(items, container) {
-  container.innerHTML = items.map(item => {
-    const localMatch = FALLBACK_DESTINATIONS.find(d => d.slug === item.slug || d.id === item.id);
-    const imgUrl = (localMatch && localMatch.primaryImageUrl && localMatch.primaryImageUrl.startsWith('/images/'))
-      ? localMatch.primaryImageUrl
-      : (item.primaryImageUrl || '/images/destinations/rushikonda-beach.jpg');
-    return `
+  container.innerHTML = others.slice(0, 4).map(item => `
     <div class="nearby-card">
       <div class="nearby-media">
-        <img src="${safeUrl(imgUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.src='/images/destinations/rushikonda-beach.jpg'">
-        <span class="nearby-distance-badge">📍 ${escapeHtml(item.distanceFormatted || item._distFormatted || 'Nearby')}</span>
+        <img src="${safeUrl(item.primaryImageUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.src='/images/destinations/rushikonda-beach.jpg'">
+        <span class="nearby-distance-badge">📍 ${escapeHtml(item._distFormatted || 'Nearby')}</span>
       </div>
       <div class="nearby-body">
         <h4 class="nearby-title">
@@ -418,7 +258,7 @@ function renderNearbyItems(items, container) {
         <p class="nearby-desc">${escapeHtml(item.shortDescription)}</p>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;">
           <a href="${safeUrl(item.directionsUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem;font-weight:600;color:var(--primary);">
-            🗺️ Map Directions
+            🗺️ Directions
           </a>
           <a href="/destination-details.html?slug=${encodeURIComponent(item.slug)}" class="btn btn-sm btn-outline">
             View
@@ -426,8 +266,7 @@ function renderNearbyItems(items, container) {
         </div>
       </div>
     </div>
-  `;
-  }).join('');
+  `).join('');
 }
 
 function haversineDistance(lat1, lon1, lat2, lon2) {
@@ -441,10 +280,7 @@ function haversineDistance(lat1, lon1, lat2, lon2) {
 }
 
 function initShareButton() {
-  const shareBtn = document.getElementById('share-btn');
-  if (!shareBtn) return;
-
-  shareBtn.addEventListener('click', async () => {
+  document.getElementById('share-btn')?.addEventListener('click', async () => {
     try {
       if (navigator.share) {
         await navigator.share({

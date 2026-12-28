@@ -38,7 +38,6 @@
       <ul class="nav-links">
         <li><a href="/index.html" class="nav-link">Home</a></li>
         <li><a href="/destinations.html" class="nav-link">Destinations</a></li>
-        <li><a href="/itineraries.html" class="nav-link">Travel Plans</a></li>
         <li><a href="/guides.html" class="nav-link">Travel Guides</a></li>
         <li><a href="/about.html" class="nav-link">About</a></li>
         <li><a href="/contact.html" class="nav-link active">Contact</a></li>
@@ -47,7 +46,6 @@
         <button class="theme-toggle-btn" id="nav-theme-toggle-btn" type="button" aria-label="Toggle Dark/Light Mode">
           <span class="theme-icon">&#x1F319;</span>
         </button>
-        <a href="/admin-login.html" class="btn btn-sm btn-outline">Admin Login</a>
       </div>
       <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
     </div>
@@ -92,10 +90,9 @@
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <button type="submit" class="btn btn-primary">Send via Email</button>
-            <button type="button" id="contact-whatsapp-btn" class="btn btn-secondary">Send via WhatsApp</button>
           </div>
           <p style="font-size:0.82rem; color:var(--text-muted); margin-top:12px;">
-            Submitting opens your preferred email app or WhatsApp with your message pre-filled so we receive it directly without storing personal data on our server.
+            Submitting opens your email app with your message pre-filled. Note: We do not offer vehicle rentals or bookings.
           </p>
         </form>
       </div>
@@ -126,10 +123,10 @@
               </div>
             </li>
             <li class="fact-item">
-              <div class="fact-icon">📞</div>
+              <div class="fact-icon">ℹ</div>
               <div>
-                <div class="fact-label">Phone / WhatsApp</div>
-                <div class="fact-value"><a href="tel:+916281429422">+91 6281429422</a></div>
+                <div class="fact-label">Note</div>
+                <div class="fact-value">Informational guide only (no vehicle rentals or bookings)</div>
               </div>
             </li>
           </ul>
@@ -138,8 +135,8 @@
         <div class="detail-card">
           <h3 class="detail-card-title">Helpful Links</h3>
           <ul class="footer-links" style="display:flex; flex-direction:column; gap:10px;">
-            <li><a href="/guides.html" style="color:var(--primary); font-weight:600;">→ Read our Travel & Transit Guides</a></li>
-            <li><a href="/itineraries.html" style="color:var(--primary); font-weight:600;">→ Open the 2–5 Day Budget Planner</a></li>
+            <li><a href="/guides.html" style="color:var(--primary); font-weight:600;">→ Read our Travel Guides</a></li>
+            <li><a href="/#estimated-prices" style="color:var(--primary); font-weight:600;">→ Estimated Local Prices (Reference)</a></li>
             <li><a href="/privacy-policy.html" style="color:var(--primary); font-weight:600;">→ Privacy & Cookie Policy</a></li>
             <li><a href="/terms.html" style="color:var(--primary); font-weight:600;">→ Terms & Travel Disclaimer</a></li>
           </ul>
@@ -164,9 +161,9 @@
           <h4 class="footer-title">Explore</h4>
           <ul class="footer-links">
             <li><a href="/destinations.html">All Destinations</a></li>
-            <li><a href="/itineraries.html">Travel Plans & Budget</a></li>
+            <li><a href="/destinations.html?view=map">Interactive Map</a></li>
             <li><a href="/guides.html">Travel Guides</a></li>
-            <li><a href="/destinations.html?category=1">Beaches</a></li>
+            <li><a href="/#estimated-prices">Estimated Prices</a></li>
           </ul>
         </div>
         <div>
@@ -183,8 +180,7 @@
           <ul class="footer-links">
             <li><span style="color:#cbd5e1;">📍 Gajuwaka, Visakhapatnam, AP</span></li>
             <li><a href="mailto:sivakumarallu4@gmail.com">✉ sivakumarallu4@gmail.com</a></li>
-            <li><a href="tel:+916281429422">📞 +91 6281429422</a></li>
-            <li><a href="/admin-login.html">Admin Portal</a></li>
+            <li><a href="mailto:rakeshparagada2004@gmail.com">✉ rakeshparagada2004@gmail.com</a></li>
           </ul>
         </div>
       </div>
@@ -213,16 +209,6 @@
       const body = `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`;
       window.location.href = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       showToast('Opening your email app with your message ready!', 'success');
-    });
-
-    document.getElementById('contact-whatsapp-btn')?.addEventListener('click', () => {
-      const { name, email, topic, message } = collectForm();
-      if (!name || !message) {
-        showToast('Please enter your name and message first.', 'error');
-        return;
-      }
-      const text = `Hello Visakha Tourism!\nTopic: ${topic}\nName: ${name}\nEmail: ${email || 'N/A'}\n\n${message}`;
-      window.open(`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     });
   </script>
   <script type="module" src="/js/auth.js"></script>
