@@ -1,0 +1,101 @@
+# Netlify Static Site Configuration for Visakha Tourism (visakhatourism.in)
+
+[build]
+  publish = "frontend"
+
+# Security Headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(self)"
+
+# Cache static assets cleanly
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/ads.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+# Redirect removed pages cleanly to the static site
+[[redirects]]
+  from = "/login"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/register"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/profile"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/rentals"
+  to = "/#estimated-prices"
+  status = 301
+
+[[redirects]]
+  from = "/rentals.html"
+  to = "/#estimated-prices"
+  status = 301
+
+[[redirects]]
+  from = "/itineraries"
+  to = "/destinations.html"
+  status = 301
+
+[[redirects]]
+  from = "/itineraries.html"
+  to = "/destinations.html"
+  status = 301
+
+# Clean friendly routes
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy-policy.html"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy-policy.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/guides"
+  to = "/guides.html"
+  status = 200
+
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200

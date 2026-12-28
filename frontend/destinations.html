@@ -1,0 +1,270 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0284c7">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>55+ Places to Visit in Visakhapatnam (Vizag) &amp; Araku – Visakha Tourism</title>
+  <meta name="description" content="Explore 55+ verified tourist places in Visakhapatnam (Vizag / Vishakapatnam): beaches, Araku Valley, Borra Caves, temples, museums, waterfalls &amp; interactive GPS map.">
+  <meta name="keywords" content="places to visit in Visakhapatnam, Vizag tourist places, Vishakapatnam attractions, Vizag beaches, Araku Valley places, Borra Caves, Vizag map">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://visakhatourism.in/destinations.html">
+  <meta property="og:site_name" content="Visakha Tourism">
+  <meta property="og:title" content="55+ Places to Visit in Visakhapatnam (Vizag) &amp; Araku">
+  <meta property="og:description" content="Complete catalog of verified Vizag beaches, Eastern Ghats hills, temples, museums &amp; waterfalls with interactive map.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://visakhatourism.in/destinations.html">
+  <meta property="og:image" content="https://visakhatourism.in/images/destinations/rushikonda-beach.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://visakhatourism.in/images/destinations/rushikonda-beach.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Places to Visit in Visakhapatnam (Vizag)",
+    "url": "https://visakhatourism.in/destinations.html",
+    "description": "55+ verified tourist destinations across Visakhapatnam, Bheemunipatnam, Araku Valley, Borra Caves, and Lambasingi."
+  }
+  </script>
+    <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('vt_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .filter-bar {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .filter-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-search-box {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+    .filter-search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .filter-search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+    .filter-search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+    .filter-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-pill {
+      background: #f1f5f9;
+      border: 1px solid transparent;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-pill:hover {
+      background: #e2e8f0;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <img src="/images/logo.svg" alt="Visakha Tourism" style="width:34px; height:34px; border-radius:8px;">
+        <span>Visakha Tourism</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/destinations.html" class="nav-link active">Destinations</a></li>
+        <li><a href="/guides.html" class="nav-link">Travel Guides</a></li>
+        <li><a href="/about.html" class="nav-link">About</a></li>
+        <li><a href="/contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="nav-theme-toggle-btn" type="button" aria-label="Toggle Dark/Light Mode" title="Toggle Dark/Light Mode">
+          <span class="theme-icon">&#x1F319;</span>
+        </button>
+      </div>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section style="background: linear-gradient(135deg, #0369a1, #0f172a); color: #ffffff; padding: 48px 0 36px;">
+    <div class="container">
+      <div style="max-width: 720px;">
+        <span class="section-badge" style="background: rgba(255,255,255,0.18); color: #ffffff; margin-bottom: 12px;">Destination Catalog</span>
+        <h1 style="font-size: 2.6rem; font-weight: 800; margin-bottom: 10px;">Explore Visakhapatnam & Beyond</h1>
+        <p style="color: #e2e8f0; font-size: 1.05rem;">
+          Discover real, verified tourist attractions, hill ranges, museums, and temples. Click Directions to navigate instantly with Google Maps.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <main class="container" style="padding-top: 36px; padding-bottom: 72px;">
+    <!-- Filter and Search Bar -->
+    <div class="filter-bar">
+      <div class="filter-controls-row">
+        <div class="filter-search-box">
+          <span class="filter-search-icon">🔍</span>
+          <input type="text" id="catalog-search-input" class="filter-search-input" placeholder="Search by destination name, location, or keyword..." aria-label="Search destinations">
+        </div>
+
+        <div style="display:flex; align-items:center; gap:10px;">
+          <label for="catalog-sort-select" style="font-size:0.88rem; font-weight:600; color:var(--text-muted); white-space:nowrap;">Sort by:</label>
+          <select id="catalog-sort-select" class="form-select" style="width: auto; padding: 8px 12px; font-size: 0.88rem;">
+            <option value="name">Name (A - Z)</option>
+            <option value="name_desc">Name (Z - A)</option>
+            <option value="updated_desc">Recently Updated</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="category-filter-pills" class="filter-pills-row">
+        <!-- Populated by destinations.js -->
+      </div>
+    </div>
+
+    <!-- Results Count & View Toggle Bar -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+      <span id="results-count-text" style="font-size: 0.92rem; font-weight: 600; color: var(--text-muted);">
+        Loading destinations...
+      </span>
+      <div class="view-toggle-group" role="group" aria-label="Switch catalog view">
+        <button type="button" id="view-grid-btn" class="view-toggle-btn active">▦ Grid View</button>
+        <button type="button" id="view-map-btn" class="view-toggle-btn">🗺️ Map View</button>
+      </div>
+    </div>
+
+    <!-- Interactive Leaflet Map View (Hidden until toggled) -->
+    <div id="destinations-map-wrapper" style="display:none; margin-bottom: 28px;">
+      <div id="destinations-map" class="catalog-map-container"></div>
+    </div>
+
+    <!-- Optional Google AdSense Placement (hidden until configured) -->
+    <div class="ad-slot" data-ad-slot-name="catalogInFeed" data-ad-format="auto" style="margin-bottom:24px;"></div>
+
+    <!-- Destinations Grid -->
+    <div id="destinations-grid" class="destinations-grid">
+      <!-- Injected by destinations.js with initial 20 items -->
+    </div>
+
+    <!-- Load More Section -->
+    <div id="load-more-container" class="load-more-container">
+      <button id="load-more-btn" class="btn btn-primary btn-lg" style="min-width: 280px;">
+        Load More Destinations
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="/images/logo.svg" alt="Visakha Tourism" style="width:28px; height:28px; border-radius:6px; vertical-align:middle; margin-right:6px;">
+            Visakha Tourism
+          </div>
+          <p class="footer-desc">
+            Your independent digital guide to exploring the City of Destiny. Discover scenic beaches, mountain getaways, spiritual landmarks, and naval heritage.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="/destinations.html">All Destinations</a></li>
+            <li><a href="/destinations.html?view=map">Interactive Map</a></li>
+            <li><a href="/guides.html">Travel Guides</a></li>
+            <li><a href="/#estimated-prices">Estimated Prices</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Information &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms &amp; Disclaimer</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Contact</h4>
+          <ul class="footer-links">
+            <li><span style="color:#cbd5e1;">📍 Gajuwaka, Visakhapatnam, AP</span></li>
+            <li><a href="mailto:sivakumarallu4@gmail.com">✉ sivakumarallu4@gmail.com</a></li>
+            <li><a href="mailto:rakeshparagada2004@gmail.com">✉ rakeshparagada2004@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Visakha Tourism. Developed & Managed by Siva Kumar Allu and Rakesh Paragada.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script type="module" src="/js/auth.js"></script>
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/ads.js"></script>
+  <script type="module" src="/js/destinations.js"></script>
+  <script type="module" src="/js/theme.js"></script>
+</body>
+</html>

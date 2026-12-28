@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0284c7">
+  <meta property="og:site_name" content="Visakha Tourism">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destination Details – Visakha Tourism</title>
+  <meta name="description" content="Discover detailed guides, photos, GPS maps, timings, entry fees, and travel tips for attractions in Visakhapatnam (Vizag).">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://visakhatourism.in/destination-details.html">
+  <meta property="og:title" content="Visakhapatnam (Vizag) Attraction Guide – Visakha Tourism">
+  <meta property="og:description" content="Verified timings, entry fees, GPS map, nearby attractions, and Google Maps directions for Vizag places.">
+  <meta property="og:url" content="https://visakhatourism.in/destination-details.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://visakhatourism.in/images/destinations/rushikonda-beach.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://visakhatourism.in/images/destinations/rushikonda-beach.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('vt_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <img src="/images/logo.svg" alt="Visakha Tourism" style="width:34px; height:34px; border-radius:8px;">
+        <span>Visakha Tourism</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/destinations.html" class="nav-link active">Destinations</a></li>
+        <li><a href="/guides.html" class="nav-link">Travel Guides</a></li>
+        <li><a href="/about.html" class="nav-link">About</a></li>
+        <li><a href="/contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="nav-theme-toggle-btn" type="button" aria-label="Toggle Dark/Light Mode" title="Toggle Dark/Light Mode">
+          <span class="theme-icon">&#x1F319;</span>
+        </button>
+      </div>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main id="details-content">
+    <!-- Detail Hero with Adaptive Uncropped Backdrop -->
+    <section class="detail-hero">
+      <div id="detail-hero-backdrop" class="detail-hero-backdrop"></div>
+      <img id="detail-hero-img" src="" alt="Destination image" class="detail-hero-img" fetchpriority="high">
+      <div class="detail-hero-overlay">
+        <div class="container detail-header-content">
+          <span id="detail-category-badge" class="section-badge" style="background:var(--primary);color:#fff;margin-bottom:12px;">Category</span>
+          <h1 id="detail-title" class="detail-title">Loading Destination...</h1>
+          <div class="detail-meta-bar">
+            <span id="detail-address">📍 Visakhapatnam, Andhra Pradesh</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Details Body -->
+    <div class="container detail-grid">
+      <div>
+        <div class="detail-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+            <h2 class="detail-card-title" style="margin-bottom:0; border-bottom:none;">About This Destination</h2>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="detail-fav-btn" type="button" class="btn btn-sm btn-outline detail-fav-btn" title="Save this destination">♡ Save</button>
+              <button id="share-btn" class="btn btn-sm btn-outline" title="Share this destination">🔗 Share</button>
+              <a id="detail-directions-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" title="Open Google Maps directions">
+                🗺️ Get Directions
+              </a>
+            </div>
+          </div>
+
+          <p id="detail-description" style="color:var(--text-main); font-size:1.05rem; line-height:1.8; white-space:pre-line;">
+            Loading detailed information...
+          </p>
+        </div>
+
+        <div id="gallery-card" class="detail-card">
+          <h2 class="detail-card-title">Photo Preview</h2>
+          <div id="detail-gallery-grid" class="gallery-grid"></div>
+        </div>
+
+        <div id="things-to-do-card" class="detail-card">
+          <h2 class="detail-card-title">Things to See &amp; Do</h2>
+          <p id="detail-things-to-do" style="color:var(--text-main); font-size:1rem; line-height:1.7; white-space:pre-line;"></p>
+        </div>
+
+        <div id="travel-tips-card" class="detail-card">
+          <h2 class="detail-card-title">Visitor Advice &amp; Travel Tips</h2>
+          <p id="detail-travel-tips" style="color:var(--text-main); font-size:1rem; line-height:1.7; white-space:pre-line;"></p>
+        </div>
+
+        <div class="detail-card">
+          <h2 class="detail-card-title">Explore Nearby Attractions</h2>
+          <p style="color:var(--text-muted); font-size:0.92rem;">
+            Calculated using verified geographic coordinates (Haversine formula).
+          </p>
+          <div id="nearby-grid" class="nearby-grid"></div>
+        </div>
+
+        <div class="ad-slot" data-ad-slot-name="destinationBanner" data-ad-format="auto" style="margin-top:20px;"></div>
+      </div>
+
+      <!-- Sidebar Column -->
+      <div>
+        <div class="detail-card">
+          <h3 class="detail-card-title">Location Map</h3>
+          <div id="detail-mini-map" class="detail-mini-map"></div>
+        </div>
+
+        <div class="detail-card">
+          <h3 class="detail-card-title">Essential Visitor Facts</h3>
+          <ul class="facts-list">
+            <li class="fact-item">
+              <div class="fact-icon">⏰</div>
+              <div>
+                <div class="fact-label">Visiting Hours</div>
+                <div id="fact-hours" class="fact-value">-</div>
+              </div>
+            </li>
+            <li class="fact-item">
+              <div class="fact-icon">🎟️</div>
+              <div>
+                <div class="fact-label">Estimated Entry Fee</div>
+                <div id="fact-price" class="fact-value">-</div>
+              </div>
+            </li>
+            <li class="fact-item">
+              <div class="fact-icon">🗓️</div>
+              <div>
+                <div class="fact-label">Best Season to Visit</div>
+                <div id="fact-best-time" class="fact-value">-</div>
+              </div>
+            </li>
+            <li class="fact-item">
+              <div class="fact-icon">🌐</div>
+              <div>
+                <div class="fact-label">GPS Coordinates</div>
+                <div id="fact-coords" class="fact-value" style="font-size:0.85rem;">-</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="detail-card maps-quick-box" style="text-align:center;">
+          <div style="font-size:2.5rem; margin-bottom:12px;">🧭</div>
+          <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:8px;">Navigate with Google Maps</h3>
+          <p style="font-size:0.88rem; margin-bottom:18px;">
+            Open step-by-step directions and drive times directly on your device.
+          </p>
+          <a id="sidebar-directions-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+            Open Google Maps Directions
+          </a>
+        </div>
+
+        <div class="detail-card">
+          <h3 class="detail-card-title">My Personal Notes</h3>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+            Save private timing reminders or checklists for this place in your browser.
+          </p>
+          <textarea id="personal-trip-note" class="form-textarea" rows="3" placeholder="e.g. Reach before 4:30 PM for sunset..."></textarea>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+            <span id="trip-note-status" style="font-size:0.78rem; color:var(--secondary); font-weight:600;"></span>
+            <button id="save-trip-note-btn" type="button" class="btn btn-sm btn-outline">Save Note</button>
+          </div>
+        </div>
+
+        <div class="ad-slot" data-ad-slot-name="destinationSidebar" data-ad-format="auto"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="lightbox-modal" class="lightbox-modal">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close modal">✕</button>
+    <img id="lightbox-img" src="" alt="Enlarged photo" class="lightbox-img">
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="/images/logo.svg" alt="Visakha Tourism" style="width:28px; height:28px; border-radius:6px; vertical-align:middle; margin-right:6px;">
+            Visakha Tourism
+          </div>
+          <p class="footer-desc">
+            Your independent static guide to exploring places across Visakhapatnam, Bheemili, Araku Valley, and the Eastern Ghats.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="/destinations.html">All Destinations</a></li>
+            <li><a href="/destinations.html?view=map">Interactive Map</a></li>
+            <li><a href="/guides.html">Travel Guides</a></li>
+            <li><a href="/#estimated-prices">Estimated Prices</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Information &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms &amp; Disclaimer</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Contact</h4>
+          <ul class="footer-links">
+            <li><span style="color:#cbd5e1;">📍 Gajuwaka, Visakhapatnam, AP</span></li>
+            <li><a href="mailto:sivakumarallu4@gmail.com">✉ sivakumarallu4@gmail.com</a></li>
+            <li><a href="mailto:rakeshparagada2004@gmail.com">✉ rakeshparagada2004@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Visakha Tourism. Developed &amp; Maintained by Siva Kumar Allu and Rakesh Paragada.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script type="module" src="/js/auth.js"></script>
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/ads.js"></script>
+  <script type="module" src="/js/destination-details.js"></script>
+  <script type="module" src="/js/theme.js"></script>
+</body>
+</html>
